@@ -194,7 +194,8 @@ h1,h2,h3,p { margin-top: 0; }
 .hero-shade { background: linear-gradient(180deg,rgba(247,246,239,.08),transparent 54%,rgba(12,30,51,.18)); }
 .hero-content { top: clamp(110px, 16vh, 174px); z-index: 2; transform: none; }
 @media (min-width: 641px) {
-  .city-photo img,.closing-photo img,.interlude-image { object-fit: contain; background: var(--paper-light); }
+  .hero-photo,.city-photo img,.closing-photo img,.interlude-image { object-fit: contain; object-position: center; background: var(--paper-light); transform: none; animation: none; }
+  .interlude-image { will-change: auto; }
   .gallery-hero-photo img,.gallery-hero-small img,.gallery-photo img { object-fit: contain; background: var(--paper-light); animation: none; }
   .gallery-photo:hover img,.city-card:hover .city-photo img,.closing-photo:hover img { transform: none; filter: none; }
 }
