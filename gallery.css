@@ -77,3 +77,7 @@
   .gallery-next { padding-top:70px; padding-bottom:78px; }.gallery-next .button { min-height:48px; }.lightbox figure { padding:max(14px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left)); }.lightbox img { border-radius:7px; }.lightbox-close { top:max(12px,env(safe-area-inset-top)); right:max(12px,env(safe-area-inset-right)); }.site-footer { grid-template-columns:1fr 1fr; }
 }
 @media (prefers-reduced-motion:reduce) { .gallery-hero-photo img { animation:none; }.gallery-photo img { transition:none; }.lightbox,.lightbox::backdrop,.lightbox figure,.lightbox img,.lightbox-close { transition-duration:1ms; } }
+@media (min-width:641px) {
+  .gallery-hero-photo img,.gallery-hero-small img,.gallery-photo img { object-fit:contain; background:var(--paper-light); animation:none; }
+  .gallery-photo:hover img { transform:none; filter:none; }
+}

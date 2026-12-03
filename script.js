@@ -31,11 +31,6 @@ mainNav.querySelectorAll('a').forEach((link) => {
 });
 
 
-const zoomHero = document.querySelector('[data-scroll-zoom]');
-const heroVisual = document.querySelector('.hero-visual');
-const heroStage = document.querySelector('.hero-stage');
-const heroContent = document.querySelector('.hero-content');
-const heroDetails = document.querySelectorAll('.hero-side-note, .hero-bottom, .hero-index');
 const interludeImage = document.querySelector('.interlude-image');
 const routeSection = document.querySelector('.route-section');
 let motionFrame = 0;
@@ -46,22 +41,6 @@ function clamp(value, min, max) {
 
 function updateScrollMotion() {
   motionFrame = 0;
-  if (zoomHero && heroVisual) {
-    const bounds = zoomHero.getBoundingClientRect();
-    const viewportWidth = heroStage.clientWidth;
-    const viewportHeight = heroStage.clientHeight;
-    const travel = Math.max(1, zoomHero.offsetHeight - viewportHeight);
-    const progress = clamp(-bounds.top / travel, 0, 1);
-    const startWidth = viewportWidth;
-    const startHeight = viewportHeight;
-    heroVisual.style.width = `${startWidth + (viewportWidth - startWidth) * progress}px`;
-    heroVisual.style.height = `${startHeight + (viewportHeight - startHeight) * progress}px`;
-    heroVisual.style.borderRadius = '0px';
-    heroContent.style.opacity = String(1 - clamp(progress / 0.72, 0, 1));
-    heroContent.style.setProperty('--copy-shift', `${-18 * progress}px`);
-    heroDetails.forEach((detail) => { detail.style.opacity = String(1 - clamp(progress / 0.72, 0, 1)); });
-  }
-
   if (interludeImage) {
     const bounds = interludeImage.parentElement.getBoundingClientRect();
     const centerOffset = (bounds.top + bounds.height / 2) - window.innerHeight / 2;
