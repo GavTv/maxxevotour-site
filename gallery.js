@@ -30,7 +30,7 @@ filters.forEach((filter) => {
   });
 });
 
-document.querySelectorAll('.gallery-photo').forEach((photo) => {
+document.querySelectorAll('.gallery-photo, .city-photo-button').forEach((photo) => {
   photo.addEventListener('click', () => {
     const image = photo.querySelector('img');
     returnFocusTo = photo;

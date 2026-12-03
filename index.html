@@ -9,8 +9,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=responsive-contain-3">
+  <link rel="stylesheet" href="styles.css?v=photo-squares-1">
   <script src="script.js" defer></script>
+  <script src="gallery.js?v=5" defer></script>
 </head>
 <body>
   <main>
@@ -95,26 +96,26 @@
       </div>
       <div class="city-grid">
         <article class="city-card city-card-tall reveal">
-          <div class="city-photo"><img src="assets/img_4791.jpg" alt="Старинный городской фасад с башенками" loading="lazy"><span class="photo-index">А / 01</span></div>
+          <button class="city-photo city-photo-button" type="button" data-full="assets/img_4791.jpg" data-caption="Старинный городской фасад с башенками" aria-label="Открыть фотографию: старинный городской фасад"><img src="assets/img_4791.jpg" alt="Старинный городской фасад с башенками" loading="lazy"><span class="photo-index">А / 01</span></button>
           <div class="city-caption"><div><span class="caption-kicker">АРХИТЕКТУРА</span><h3>Детали, мимо которых<br>не хочется проходить</h3></div><span class="caption-arrow">↗</span></div>
         </article>
         <article class="city-card city-card-offset reveal">
-          <div class="city-photo"><img src="assets/img_4784.jpg" alt="Светлая башня над городской площадью" loading="lazy"><span class="photo-index">Б / 02</span></div>
+          <button class="city-photo city-photo-button" type="button" data-full="assets/img_4784.jpg" data-caption="Светлая башня над городской площадью" aria-label="Открыть фотографию: светлая башня над городской площадью"><img src="assets/img_4784.jpg" alt="Светлая башня над городской площадью" loading="lazy"><span class="photo-index">Б / 02</span></button>
           <div class="city-caption"><div><span class="caption-kicker">ГОРОДСКИЕ ИСТОРИИ</span><h3>У каждого места<br>свой голос</h3></div><span class="caption-arrow">↗</span></div>
         </article>
         <article class="city-card city-card-small reveal">
-          <div class="city-photo"><img src="assets/img_4763.jpg" alt="Краснокирпичная церковь среди деревьев" loading="lazy"><span class="photo-index">В / 03</span></div>
+          <button class="city-photo city-photo-button" type="button" data-full="assets/img_4763.jpg" data-caption="Краснокирпичная церковь среди деревьев" aria-label="Открыть фотографию: краснокирпичная церковь среди деревьев"><img src="assets/img_4763.jpg" alt="Краснокирпичная церковь среди деревьев" loading="lazy"><span class="photo-index">В / 03</span></button>
           <div class="city-caption"><div><span class="caption-kicker">НЕОЖИДАННЫЕ МАРШРУТЫ</span><h3>Свернуть туда,<br>где интересно</h3></div><span class="caption-arrow">↗</span></div>
         </article>
-        <div class="city-note reveal">
-          <span class="note-asterisk">✳</span>
-          <p>Не гонка за точками<br>на карте. <em>Встреча<br>с новым местом.</em></p>
-          <span class="note-signature">ТАК МЫ ПУТЕШЕСТВУЕМ</span>
-        </div>
         <article class="city-card city-card-wide reveal">
-          <div class="city-photo"><img src="assets/img_4795.jpg" alt="Башня у воды в вечернем свете" loading="lazy"><span class="photo-index">Г / 04</span></div>
+          <button class="city-photo city-photo-button" type="button" data-full="assets/img_4795.jpg" data-caption="Башня у воды в вечернем свете" aria-label="Открыть фотографию: башня у воды"><img src="assets/img_4795.jpg" alt="Башня у воды в вечернем свете" loading="lazy"><span class="photo-index">Г / 04</span></button>
           <div class="city-caption"><div><span class="caption-kicker">МЕСТА С ХАРАКТЕРОМ</span><h3>Задержаться ещё<br>на несколько минут</h3></div><span class="caption-arrow">↗</span></div>
         </article>
+      </div>
+      <div class="city-note reveal">
+        <span class="note-asterisk">✳</span>
+        <p>Не гонка за точками на карте. <em>Встреча с новым местом.</em></p>
+        <span class="note-signature">ТАК МЫ ПУТЕШЕСТВУЕМ</span>
       </div>
     </section>
 
@@ -167,5 +168,9 @@
     <a class="footer-link" href="https://t.me/maxxevotour" target="_blank" rel="noreferrer">Telegram ↗</a>
     <span class="copyright">© MAXXEVO TOUR <span id="year">2026</span></span>
   </footer>
+  <dialog class="lightbox" aria-label="Просмотр фотографии">
+    <button class="lightbox-close" type="button" aria-label="Закрыть фотографию">×</button>
+    <figure><img src="" alt=""><figcaption></figcaption></figure>
+  </dialog>
 </body>
 </html>
