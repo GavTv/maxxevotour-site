@@ -159,7 +159,8 @@ h1,h2,h3,p { margin-top: 0; }
 @media (max-width: 640px) {
   .brand-mark { width: 35px; height: 31px; transform: none; }
   .brand-name { font-size: 15px; }
-  .hero-photo { object-position: center 56%; }
+  .hero-image { background: #8dbce3; }
+  .hero-photo { object-fit: contain; object-position: center; }
   .hero-shade { background: linear-gradient(180deg, rgba(247,246,239,.4), rgba(247,246,239,.2) 39%, transparent 69%, rgba(8,24,43,.24)); }
   .hero-content { top: clamp(70px, 10vh, 88px); width: calc(100% - 44px); transform: translateY(var(--copy-shift, 0px)); }
   .hero h1 { font-size: clamp(49px, 13vw, 74px); }
