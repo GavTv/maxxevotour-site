@@ -190,11 +190,11 @@ h1,h2,h3,p { margin-top: 0; }
 .hero-image { background: url("assets/porsche-fullscreen.jpg") center / cover no-repeat; transform: none; animation: none; }
 .hero-image::before { content: ""; position: absolute; inset: -18px; background: inherit; filter: blur(18px) brightness(.88); transform: scale(1.05); }
 .hero-picture { z-index: 1; }
-.hero-photo { object-fit: contain; object-position: center; transform: none; animation: none; }
+.hero-photo { object-fit: cover; object-position: center bottom; transform: none; animation: none; }
 .hero-shade { background: linear-gradient(180deg,rgba(247,246,239,.08),transparent 54%,rgba(12,30,51,.18)); }
 .hero-content { top: clamp(110px, 16vh, 174px); z-index: 2; transform: none; }
 @media (min-width: 641px) {
-  .hero-photo,.city-photo img,.closing-photo img,.interlude-image { object-fit: contain; object-position: center; background: var(--paper-light); transform: none; animation: none; }
+  .city-photo img,.closing-photo img,.interlude-image { object-fit: contain; object-position: center; background: var(--paper-light); transform: none; animation: none; }
   .interlude-image { will-change: auto; }
   .gallery-hero-photo img,.gallery-hero-small img,.gallery-photo img { object-fit: contain; background: var(--paper-light); animation: none; }
   .gallery-photo:hover img,.city-card:hover .city-photo img,.closing-photo:hover img { transform: none; filter: none; }
