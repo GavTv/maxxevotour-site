@@ -71,7 +71,7 @@
 
     <section class="city-film" id="moments" aria-label="Кадры из путешествия">
       <div class="film-frame">
-        <video class="film-video" autoplay muted loop playsinline preload="metadata" poster="assets/porsche-road.jpg">
+        <video class="film-video" autoplay muted loop playsinline preload="metadata" poster="assets/porsche-hero.jpg">
           <source src="assets/road-trip.mp4" type="video/mp4">
         </video>
         <div class="film-overlay"></div>
@@ -118,7 +118,10 @@
     </section>
 
     <section class="city-interlude" aria-label="Впечатление от города">
-      <img class="interlude-image" src="assets/img_4848.jpg" alt="Старинная городская площадь с памятником и светлым фасадом" loading="lazy">
+      <picture class="interlude-media">
+        <source media="(max-width: 640px)" srcset="assets/porsche-hero.jpg">
+        <img class="interlude-image" src="assets/porsche-expanded.jpg" alt="Белый Porsche на светлой загородной дороге среди зелёных холмов" loading="lazy">
+      </picture>
       <div class="interlude-shade"></div>
       <div class="interlude-copy reveal">
         <span class="interlude-label">ГОРОД · ОДИН ДЕНЬ · МНОГО ВПЕЧАТЛЕНИЙ</span>
