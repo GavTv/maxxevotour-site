@@ -52,11 +52,11 @@ function updateScrollMotion() {
     const viewportHeight = heroStage.clientHeight;
     const travel = Math.max(1, zoomHero.offsetHeight - viewportHeight);
     const progress = clamp(-bounds.top / travel, 0, 1);
-    const startWidth = Math.min(viewportWidth * 0.86, 1360);
-    const startHeight = viewportHeight * 0.76;
+    const startWidth = viewportWidth;
+    const startHeight = viewportHeight;
     heroVisual.style.width = `${startWidth + (viewportWidth - startWidth) * progress}px`;
     heroVisual.style.height = `${startHeight + (viewportHeight - startHeight) * progress}px`;
-    heroVisual.style.borderRadius = `${4 * (1 - progress)}px`;
+    heroVisual.style.borderRadius = '0px';
     heroContent.style.opacity = String(1 - clamp(progress / 0.72, 0, 1));
     heroContent.style.setProperty('--copy-shift', `${-18 * progress}px`);
     heroDetails.forEach((detail) => { detail.style.opacity = String(1 - clamp(progress / 0.72, 0, 1)); });

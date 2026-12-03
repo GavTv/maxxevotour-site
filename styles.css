@@ -140,6 +140,9 @@ h1,h2,h3,p { margin-top: 0; }
 .hero-index { color: rgba(255,255,255,.88); text-shadow: 0 1px 6px rgba(0,0,0,.62); }
 .hero-index i { background: rgba(255,255,255,.8); }
 .site-footer { background: #10243d; }
+.hero-visual { width: 100%; height: 100svh; border-radius: 0; }
+.hero-content { top: clamp(110px, 16vh, 174px); width: min(670px, 76vw); }
+.hero-photo { object-position: center center; }
 .city-film { padding: 0 var(--gutter) 110px; }
 .film-frame { height: min(92svh, 900px); min-height: 640px; border-radius: 8px; background: var(--ink); }
 .film-video { top: 50%; left: auto; right: 4.5%; width: min(40vw, 464px); height: 92%; transform: translateY(-50%); object-position: center 56%; border-radius: 4px; }
@@ -164,11 +167,14 @@ h1,h2,h3,p { margin-top: 0; }
   .brand-mark { width: 35px; height: 31px; transform: none; }
   .brand-name { font-size: 15px; }
   .hero-image { background: #8dbce3; }
-  .hero-photo { object-fit: contain; object-position: center; }
+  .hero-visual { width: 100%; height: 100svh; border-radius: 0; }
+  .hero-content { top: clamp(94px, 14vh, 126px); width: calc(100% - 44px); }
+  .hero-photo { object-fit: cover; object-position: center 70%; }
   .hero-shade { background: linear-gradient(180deg, rgba(247,246,239,.4), rgba(247,246,239,.2) 39%, transparent 69%, rgba(8,24,43,.24)); }
   .hero-content { top: clamp(70px, 10vh, 88px); width: calc(100% - 44px); transform: translateY(var(--copy-shift, 0px)); }
-  .hero h1 { font-size: clamp(49px, 13vw, 74px); }
-  .hero-copy { max-width: 330px; font-size: 12px; line-height: 1.62; }
+  .hero-eyebrow { margin-bottom: 11px; }
+  .hero h1 { font-size: clamp(44px, 11vw, 56px); }
+  .hero-copy { max-width: 310px; margin: 10px 0 12px; font-size: 11px; line-height: 1.55; }
   .nav-cta { color: var(--ink); background: transparent; border-color: rgba(20,43,70,.24); }
   .main-nav { color: var(--ink); background: rgba(251,250,246,.98); box-shadow: 0 18px 34px rgba(20,43,70,.12); }
   .main-nav > a:not(.nav-cta) { border-color: rgba(20,43,70,.12); }
