@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#132421">
-  <meta name="description" content="ЭвоТур — автопутешествия по городам. Дорога, архитектура, истории и впечатления, которыми хочется делиться.">
-  <title>ЭвоТур — города, которые остаются с тобой</title>
+  <meta name="theme-color" content="#f6f3eb">
+  <meta name="description" content="MaxxEvo Tour — авторские автопутешествия по городам. Комфортные маршруты, интересные места и удовольствие от дороги.">
+  <title>MaxxEvo Tour — автопутешествия с удовольствием</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
@@ -17,9 +17,9 @@
     <section class="hero" id="top" data-scroll-zoom aria-labelledby="hero-title">
       <div class="hero-stage">
         <header class="site-header">
-          <a class="brand" href="#top" aria-label="ЭвоТур — на главную">
-            <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span class="brand-name">ЭВО<span>ТУР</span></span>
+          <a class="brand" href="#top" aria-label="MaxxEvo Tour — на главную">
+            <img class="brand-mark" src="assets/maxxevo-mark.svg" alt="">
+            <span class="brand-name">MaxxEvo <span>TOUR</span></span>
           </a>
           <button class="menu-toggle" aria-label="Открыть меню" aria-expanded="false" aria-controls="main-nav"><span></span><span></span></button>
           <nav class="main-nav" id="main-nav" aria-label="Основная навигация">
@@ -27,25 +27,30 @@
             <a href="#cities">Города</a>
             <a href="directions.html">Направления</a>
             <a href="#moments">Впечатления</a>
-            <a class="nav-cta" href="https://t.me/maxxevotour" target="_blank" rel="noreferrer">Поехать с нами <span>↗</span></a>
+            <a class="nav-cta" href="https://t.me/maxxevotour" target="_blank" rel="noreferrer">Выбрать поездку <span>↗</span></a>
           </nav>
         </header>
         <div class="hero-visual">
-          <div class="hero-image" role="img" aria-label="Вечерний город у воды и отражение старой башни"></div>
+          <div class="hero-image">
+            <picture class="hero-picture">
+              <source media="(max-width: 640px)" srcset="assets/porsche-road.jpg">
+              <img class="hero-photo" src="assets/porsche-hero.jpg" alt="Белый спортивный кабриолет на солнечной загородной дороге">
+            </picture>
+          </div>
           <div class="hero-shade"></div>
           <div class="hero-content">
-            <p class="eyebrow hero-eyebrow"><span class="eyebrow-line"></span> Автопутешествия по городам</p>
-            <h1 id="hero-title">Города,<br>которые остаются <em>с тобой</em></h1>
-            <p class="hero-copy">Едем за новыми улицами, большими историями и тем самым чувством: как хорошо, что мы сюда свернули.</p>
+            <p class="eyebrow hero-eyebrow"><span class="eyebrow-line"></span> Премиальные автопутешествия</p>
+            <h1 id="hero-title">Роскошь —<br><em>не торопиться.</em></h1>
+            <p class="hero-copy">Авторские маршруты, красивые автомобили и продуманный комфорт. Для тех, кто хочет наслаждаться не только местом, но и каждым километром пути.</p>
             <div class="hero-actions">
-              <a class="button button-light" href="directions.html">Галерея направлений <span>↗</span></a>
+              <a class="button button-light" href="directions.html">Города и маршруты <span>↗</span></a>
               <a class="text-link" href="#about">Как проходят поездки <span>↓</span></a>
             </div>
           </div>
-          <div class="hero-side-note"><span>ПУТЕШЕСТВИЯ</span><span class="side-note-dot"></span><span>ВМЕСТЕ</span></div>
+          <div class="hero-side-note"><span>АВТОМОБИЛИ</span><span class="side-note-dot"></span><span>ВПЕЧАТЛЕНИЯ</span></div>
           <div class="hero-bottom">
-            <span>ЭВОТУР&nbsp;&nbsp; / &nbsp;&nbsp;МАРШРУТЫ ПО ГОРОДАМ</span>
-            <span>Путешествие начинается с любопытства</span>
+            <span>MAXXEVO TOUR&nbsp;&nbsp; / &nbsp;&nbsp;АВТОПУТЕШЕСТВИЯ</span>
+            <span>Путешествие начинается с дороги</span>
             <a href="#about" aria-label="Прокрутить вниз" class="scroll-cue"><span></span></a>
           </div>
           <div class="hero-index"><span>01</span><i></i><span>04</span></div>
@@ -67,8 +72,8 @@
 
     <section class="city-film" id="moments" aria-label="Кадры из путешествия">
       <div class="film-frame">
-        <video class="film-video" autoplay muted loop playsinline preload="metadata" poster="assets/img_4795.jpg">
-          <source src="assets/city-waterfront.mp4" type="video/mp4">
+        <video class="film-video" autoplay muted loop playsinline preload="metadata" poster="assets/porsche-road.jpg">
+          <source src="assets/road-trip.mp4" type="video/mp4">
         </video>
         <div class="film-overlay"></div>
         <div class="film-topline"><span>КАДРЫ ИЗ ПУТИ</span><span>ЗВУК ВЫКЛЮЧЕН · МОЖНО ВКЛЮЧИТЬ</span></div>
@@ -78,7 +83,7 @@
           <h2>Сначала дорога.<br><em>Потом — новый город.</em></h2>
           <p>Смена пейзажа за окном — уже часть впечатления.</p>
         </div>
-        <span class="film-corner">ЭВОТУР / ЖИВЫЕ КАДРЫ</span>
+        <span class="film-corner">MAXXEVO TOUR / ЖИВЫЕ КАДРЫ</span>
       </div>
     </section>
 
@@ -121,7 +126,7 @@
         <h2>Увидеть город<br><em>своими глазами.</em></h2>
         <span class="interlude-index">МЕСТО ДЛЯ НОВОЙ ИСТОРИИ&nbsp;&nbsp; ↗</span>
       </div>
-      <span class="interlude-side">ЭВОТУР / ПУТЕШЕСТВИЯ ВМЕСТЕ</span>
+      <span class="interlude-side">MAXXEVO TOUR / ПУТЕШЕСТВИЯ ВМЕСТЕ</span>
     </section>
 
     <section class="route-section">
@@ -146,18 +151,18 @@
         <span class="closing-eyebrow">СЛЕДУЮЩИЙ МАРШРУТ УЖЕ ЖДЁТ</span>
         <h2>Поедем<br><em>смотреть?</em></h2>
         <p>Напишите нам — расскажем о ближайших поездках и поможем выбрать свою.</p>
-        <a class="button button-dark" href="https://t.me/maxxevotour" target="_blank" rel="noreferrer">Написать ЭвоТур <span>↗</span></a>
+        <a class="button button-dark" href="https://t.me/maxxevotour" target="_blank" rel="noreferrer">Написать MaxxEvo Tour <span>↗</span></a>
       </div>
       <span class="closing-scribble" aria-hidden="true">дорога<br>зовёт</span>
     </section>
   </main>
 
   <footer class="site-footer">
-    <a class="brand footer-brand" href="#top"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span class="brand-name">ЭВО<span>ТУР</span></span></a>
+    <a class="brand footer-brand" href="#top"><img class="brand-mark" src="assets/maxxevo-mark.svg" alt=""><span class="brand-name">MaxxEvo <span>TOUR</span></span></a>
     <span class="footer-note">ГОРОДА · ДОРОГИ · ИСТОРИИ</span>
     <a class="footer-link" href="directions.html">Направления ↗</a>
     <a class="footer-link" href="https://t.me/maxxevotour" target="_blank" rel="noreferrer">Telegram ↗</a>
-    <span class="copyright">© ЭВОТУР <span id="year">2026</span></span>
+    <span class="copyright">© MAXXEVO TOUR <span id="year">2026</span></span>
   </footer>
 </body>
 </html>
