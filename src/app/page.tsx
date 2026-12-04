@@ -40,7 +40,7 @@ export default function Home() {
     <main>
       <section className="hero" id="top" aria-labelledby="hero-title">
         <picture className="hero__picture">
-          <source media="(max-width: 640px)" srcSet="/images/porsche-mobile.jpg" />
+          <source media="(max-width: 640px)" srcSet="/images/porsche-mobile-full.jpg" />
           <img className="hero__image" src="/images/city-cars.jpg" alt="Спортивные автомобили клуба на фоне исторического города" fetchPriority="high" />
         </picture>
         <div className="hero__wash" aria-hidden="true" />
