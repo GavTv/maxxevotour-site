@@ -4,11 +4,12 @@ import gsap from "gsap";
 import Lenis from "lenis";
 import { useReducedMotion } from "framer-motion";
 import Image from "next/image";
-import { useEffect, useRef, type CSSProperties } from "react";
+import { useEffect, useRef } from "react";
 import { citySlides } from "@/data/homura";
 
 export function InfinitePropertySlider() {
-  const ring = useRef<HTMLDivElement>(null);
+  const scene = useRef<HTMLDivElement>(null);
+  const track = useRef<HTMLDivElement>(null);
   const reduceMotion = useReducedMotion();
 
   useEffect(() => {
@@ -17,14 +18,14 @@ export function InfinitePropertySlider() {
     gsap.ticker.add(tick);
 
     let touchResume: ReturnType<typeof setTimeout>;
-    const pause = () => ring.current?.classList.add("is-paused");
-    const resume = () => ring.current?.classList.remove("is-paused");
+    const pause = () => track.current?.classList.add("is-paused");
+    const resume = () => track.current?.classList.remove("is-paused");
     const touchEnd = () => {
       clearTimeout(touchResume);
       touchResume = setTimeout(resume, 500);
     };
 
-    const element = ring.current;
+    const element = scene.current;
     element?.addEventListener("touchstart", pause, { passive: true });
     element?.addEventListener("touchend", touchEnd, { passive: true });
     element?.addEventListener("touchcancel", resume, { passive: true });
@@ -39,34 +40,31 @@ export function InfinitePropertySlider() {
     };
   }, [reduceMotion]);
 
+  const photos = (duplicate = false) => (
+    <div className="h-camera-group" aria-hidden={duplicate || undefined}>
+      {citySlides.map((city) => (
+        <div key={`${duplicate ? "copy-" : ""}${city.title}`} className="h-camera-card" role={duplicate ? undefined : "img"} aria-label={duplicate ? undefined : city.title}>
+          <Image src={city.image} alt={duplicate ? "" : city.title} fill sizes="(max-width: 600px) 38vw, 18vw" />
+        </div>
+      ))}
+    </div>
+  );
+
   return (
     <div className="h-camera-scroll-track">
-      <section className="h-camera-slider" aria-label="Путешествия по городам России">
-        <div className="h-camera-scene">
+      <section className="h-camera-slider" aria-label="Непрерывная лента фотографий городов России">
+        <div
+          className="h-camera-scene"
+          ref={scene}
+          onMouseEnter={() => track.current?.classList.add("is-paused")}
+          onMouseLeave={() => track.current?.classList.remove("is-paused")}
+        >
           <div
-            ref={ring}
-            className={`h-camera-ring${reduceMotion ? " h-camera-ring--reduced" : ""}`}
-            style={{ "--n": citySlides.length } as CSSProperties}
-            onMouseEnter={() => ring.current?.classList.add("is-paused")}
-            onMouseLeave={() => ring.current?.classList.remove("is-paused")}
-            onFocusCapture={() => ring.current?.classList.add("is-paused")}
-            onBlurCapture={(event) => {
-              if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
-                ring.current?.classList.remove("is-paused");
-              }
-            }}
+            className={`h-camera-track${reduceMotion ? " h-camera-track--reduced" : ""}`}
+            ref={track}
           >
-            {citySlides.map((city, index) => (
-              <div
-                key={city.title}
-                className="h-camera-card"
-                style={{ "--i": index } as CSSProperties}
-                role="img"
-                aria-label={city.title}
-              >
-                <Image src={city.image} alt="" fill sizes="(max-width: 768px) 54vw, 280px" />
-              </div>
-            ))}
+            {photos()}
+            {photos(true)}
           </div>
         </div>
       </section>
