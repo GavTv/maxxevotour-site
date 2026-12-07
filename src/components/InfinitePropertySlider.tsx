@@ -9,8 +9,6 @@ import { useEffect, useRef, useState } from "react";
 import { properties } from "@/data/homura";
 
 const config = {
-  slideMoveDistance: 1,
-  slideHoldDistance: 0.25,
   slideEase: "power2.inOut",
   imageAspectRatio: 0.75,
   thumbnailScale: 0.35,
@@ -23,7 +21,6 @@ const config = {
 type Layout = {
   startY: number;
   moveDistance: number;
-  stepDistance: number;
   thumbnailAreaWidth: number;
   thumbnailWidth: number;
   thumbnailSpacing: number;
@@ -41,8 +38,8 @@ export function InfinitePropertySlider() {
   const slides = useRef<(HTMLDivElement | null)[]>([]);
   const slideImages = useRef<(HTMLDivElement | null)[]>([]);
   const layout = useRef<Layout | null>(null);
-  const lenisRef = useRef<Lenis | null>(null);
   const active = useRef(0);
+  const renderProgress = useRef<(progress: number) => void>(() => {});
   const [activeIndex, setActiveIndex] = useState(0);
   const reduceMotion = useReducedMotion();
 
@@ -55,9 +52,7 @@ export function InfinitePropertySlider() {
     if (!root || !frameElement || !windowElement || !pastElement || !upcomingElement) return;
 
     const ease = gsap.parseEase(config.slideEase);
-    const lenis = new Lenis({ autoRaf: false, smoothWheel: !reduceMotion });
-    lenisRef.current = lenis;
-
+    const lenis = new Lenis({ autoRaf: false, lerp: 0.16, smoothWheel: !reduceMotion });
     const updateLayout = () => {
       const viewportWidth = window.innerWidth;
       const viewportHeight = window.innerHeight;
@@ -86,17 +81,11 @@ export function InfinitePropertySlider() {
         thumbnail.style.height = `${thumbnailHeight}px`;
       });
 
-      const moveDistance = viewportHeight * config.slideMoveDistance;
-      const holdDistance = viewportHeight * config.slideHoldDistance;
-      const totalScrollDistance =
-        (properties.length - 1) * moveDistance +
-        Math.max(0, properties.length - 2) * holdDistance;
-
-      root.style.height = `${totalScrollDistance + viewportHeight}px`;
+      const moveDistance = viewportHeight / Math.max(1, properties.length - 1);
+      root.style.height = `${viewportHeight}px`;
       layout.current = {
         startY: root.getBoundingClientRect().top + window.scrollY,
         moveDistance,
-        stepDistance: moveDistance + holdDistance,
         thumbnailAreaWidth,
         thumbnailWidth,
         thumbnailSpacing: thumbnailWidth + config.thumbnailGap,
@@ -104,19 +93,13 @@ export function InfinitePropertySlider() {
       };
     };
 
-    const updateSlider = (scrollPosition: number) => {
+    const showProgress = (progress: number) => {
       const currentLayout = layout.current;
       if (!currentLayout) return;
-
-      const relativeScroll = Math.max(0, scrollPosition - currentLayout.startY);
-      const stepIndex = Math.min(
-        properties.length - 1,
-        Math.floor(relativeScroll / currentLayout.stepDistance),
-      );
-      const scrollInsideStep = relativeScroll - stepIndex * currentLayout.stepDistance;
-      const moveProgress = gsap.utils.clamp(0, 1, scrollInsideStep / currentLayout.moveDistance);
+      const clampedProgress = gsap.utils.clamp(0, properties.length - 1, progress);
+      const stepIndex = Math.floor(clampedProgress);
       const slideProgress = Math.min(
-        stepIndex + ease(moveProgress),
+        stepIndex + ease(clampedProgress - stepIndex),
         properties.length - 1,
       );
 
@@ -150,6 +133,19 @@ export function InfinitePropertySlider() {
       }
     };
 
+    renderProgress.current = showProgress;
+
+    const updateSlider = (scrollPosition: number) => {
+      const currentLayout = layout.current;
+      if (!currentLayout) return;
+      const progress = gsap.utils.clamp(
+        0,
+        properties.length - 1,
+        (scrollPosition - currentLayout.startY) / currentLayout.moveDistance,
+      );
+      renderProgress.current(progress);
+    };
+
     const onScroll = ({ scroll }: { scroll: number }) => updateSlider(scroll);
     const tick = (time: number) => lenis.raf(time * 1000);
     const handleResize = () => {
@@ -167,20 +163,13 @@ export function InfinitePropertySlider() {
       window.removeEventListener("resize", handleResize);
       gsap.ticker.remove(tick);
       lenis.destroy();
-      lenisRef.current = null;
+      renderProgress.current = () => {};
     };
   }, [reduceMotion]);
 
   const move = (step: number) => {
-    const currentLayout = layout.current;
-    const lenis = lenisRef.current;
-    if (!currentLayout || !lenis) return;
     const nextIndex = Math.max(0, Math.min(properties.length - 1, active.current + step));
-    lenis.scrollTo(currentLayout.startY + nextIndex * currentLayout.stepDistance, {
-      immediate: Boolean(reduceMotion),
-      duration: 0.8,
-      easing: (value) => 1 - Math.pow(1 - value, 3),
-    });
+    renderProgress.current(nextIndex);
   };
 
   const property = properties[activeIndex];
@@ -189,7 +178,7 @@ export function InfinitePropertySlider() {
     <div ref={wrapper} className="h-camera-scroll-track">
       <section
         className="h-camera-slider"
-        aria-label="Города России — прокручивайте, чтобы посмотреть фотографии"
+        aria-label="Города России — листайте фотографии или используйте стрелки"
         tabIndex={0}
         onKeyDown={(event) => {
           if (event.key === "ArrowRight") move(1);
@@ -237,7 +226,7 @@ export function InfinitePropertySlider() {
             </button>
           </div>
         </div>
-        <span className="h-camera-hint">Прокрутите, чтобы продолжить</span>
+        <span className="h-camera-hint">Листайте или нажмите стрелку</span>
       </section>
     </div>
   );
