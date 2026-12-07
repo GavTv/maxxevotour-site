@@ -293,3 +293,20 @@ img, video { display: block; max-width: 100%; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
 }
+
+/* Fixed translucent navigation remains visible while the page scrolls. */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  margin-bottom: -80px;
+  padding: 18px 0;
+  border-bottom: 1px solid rgba(23, 42, 61, .1);
+  background: rgba(244, 241, 232, .78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+.hero { width: 100%; margin: 0; border-radius: 0; }
+@media(max-width: 720px) {
+  .site-header { margin-bottom: -82px; padding: 18px 0; }
+}

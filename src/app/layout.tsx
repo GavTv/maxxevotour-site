@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "MaxxEvo Tour — путешествия начинаются с дороги",
+  title: "MaxxEvo Tour",
   description:
     "Клуб авторских автомобильных путешествий. Маршруты, красивые автомобили и время, чтобы не торопиться.",
   applicationName: "MaxxEvo Tour",
