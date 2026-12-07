@@ -3,20 +3,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowDownRight, ArrowUpRight, Menu, Plus, X } from "lucide-react";
-import { FormEvent, useEffect, useState } from "react";
+import { ArrowDownRight, ArrowUpRight, Menu, X } from "lucide-react";
+import { FormEvent, useState } from "react";
 import { PropertyCards } from "@/components/HomuraSections";
 import { testimonials } from "@/data/homura";
 
-const faqs = [
-  ["Какие поездки вы организуете?", "Авторские автомобильные маршруты по городам и красивым местам России — с остановками, которые хочется запомнить."],
-  ["Можно ли обсудить маршрут перед поездкой?", "Да. Расскажем о программе, длительности и остановках, чтобы вы заранее понимали, каким будет путешествие."],
-  ["Подойдут ли поездки тем, кто путешествует впервые?", "Конечно. Поможем сориентироваться на каждом этапе — от выбора направления до возвращения домой."],
-  ["Можно ли подобрать поездку под себя?", "Расскажите, что вам интересно, и мы поможем выбрать подходящее направление и формат поездки."],
-  ["Что входит в стоимость поездки?", "Состав и стоимость указаны для каждого маршрута отдельно. Все условия можно уточнить до бронирования."],
-  ["Как записаться на поездку?", "Оставьте сообщение через форму или свяжитесь с нами — обсудим направление и свободные даты."],
-];
-const reveal = { hidden: { opacity: 0, y: 34, clipPath: "inset(0 0 12% 0)" }, visible: { opacity: 1, y: 0, clipPath: "inset(0 0 0% 0)" } };
+const reveal = { hidden: { opacity: 0, y: 18 }, visible: { opacity: 1, y: 0 } };
 
 function Mark({ light = true }: { light?: boolean }) { return <Link className={`homura-mark${light ? "" : " homura-mark--dark"}`} href="/" aria-label="MaxxEvo Tour — главная"><span className="homura-wordmark">MaxxEvo<small>TOUR</small></span></Link>; }
 function Header() {
@@ -28,47 +20,7 @@ function Eyebrow({ children }: { children: React.ReactNode }) { return <p classN
 function SectionTitle({ label, title, copy }: { label: string; title: string; copy?: string }) { return <motion.div className="h-section-head" variants={reveal} initial="hidden" whileInView="visible" viewport={{ once: true, amount: .2 }} transition={{ duration: .8, ease: [.22, 1, .36, 1] }}><div><Eyebrow>{label}</Eyebrow><h2>{title}</h2></div>{copy && <p>{copy}</p>}</motion.div>; }
 
 export function HomuraHome({ slider }: { slider: React.ReactNode }) {
-  const reduce = useReducedMotion(); const [faqOpen, setFaqOpen] = useState<number | null>(null); const [formState, setFormState] = useState(false);
-  useEffect(() => {
-    if (reduce) return;
-    let targetY = window.scrollY;
-    let frame = 0;
-    let easingWheel = false;
-    const syncTarget = () => { if (!easingWheel) targetY = window.scrollY; };
-    const animateScroll = () => {
-      const currentY = window.scrollY;
-      const distance = targetY - currentY;
-      if (Math.abs(distance) < 0.7) {
-        window.scrollTo({ top: targetY, behavior: "instant" });
-        frame = 0;
-        easingWheel = false;
-        return;
-      }
-      window.scrollTo({ top: currentY + distance * 0.2, behavior: "instant" });
-      frame = requestAnimationFrame(animateScroll);
-    };
-    const slowWheel = (event: WheelEvent) => {
-      if (event.ctrlKey || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
-      const target = event.target;
-      if (target instanceof Element && target.closest("input, textarea, select, [contenteditable='true']")) return;
-      event.preventDefault();
-      const unit = event.deltaMode === WheelEvent.DOM_DELTA_LINE ? 16 : event.deltaMode === WheelEvent.DOM_DELTA_PAGE ? window.innerHeight : 1;
-      const step = Math.max(-90, Math.min(90, event.deltaY * unit * 0.55));
-      const maxY = document.documentElement.scrollHeight - window.innerHeight;
-      targetY = Math.max(0, Math.min(maxY, targetY + step));
-      if (!frame) {
-        easingWheel = true;
-        frame = requestAnimationFrame(animateScroll);
-      }
-    };
-    window.addEventListener("scroll", syncTarget, { passive: true });
-    window.addEventListener("wheel", slowWheel, { passive: false });
-    return () => {
-      window.removeEventListener("scroll", syncTarget);
-      window.removeEventListener("wheel", slowWheel);
-      if (frame) cancelAnimationFrame(frame);
-    };
-  }, [reduce]);
+  const reduce = useReducedMotion(); const [formState, setFormState] = useState(false);
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault(); const values = new FormData(event.currentTarget);
     const subject = encodeURIComponent(`Вопрос о путешествии — ${values.get("name")}`);
@@ -85,8 +37,6 @@ export function HomuraHome({ slider }: { slider: React.ReactNode }) {
     <section className="h-testimonials h-section"><div className="h-container"><SectionTitle label="Впечатления гостей" title="Путешествия, которые остаются в памяти" copy="Читайте впечатления путешественников о дорогах, городах и открытиях, которые они сделали вместе с нами."/></div><div className="h-review-window" aria-label="Отзывы путешественников"><div className="h-review-track">{[...testimonials, ...testimonials].map((review, index) => <article className="h-review" key={`${review.name}-${index}`}><span className="h-quote-mark" aria-hidden="true">“</span><p>{review.quote}</p><div>{review.name}<span>{review.role}</span></div></article>)}</div></div></section>
 
     <section className="h-cta-band h-cta-band--photo"><div className="h-container h-cta-band__inner"><div><Eyebrow>Время путешествовать</Eyebrow><h2>Ваша следующая поездка<br/><em>начинается здесь</em></h2><p>Выберите направление и отправляйтесь открывать Россию.</p></div><div className="h-cta-band__actions"><a className="h-button h-button--light" href="#contact">Связаться с нами <ArrowUpRight size={17}/></a><a className="h-button h-button--outline-light" href="#properties">Смотреть маршруты <ArrowUpRight size={17}/></a></div></div></section>
-
-    <section className="h-faq h-section" id="faq"><div className="h-container"><SectionTitle label="Вопросы и ответы" title="Расскажем о путешествиях подробнее"/><div className="h-faq-list">{faqs.map(([question, answer], i) => <div className="h-faq-item" key={question}><button aria-expanded={faqOpen === i} onClick={() => setFaqOpen(faqOpen === i ? null : i)}><span>{question}</span><motion.span animate={{ rotate: faqOpen === i ? 45 : 0 }} transition={{ duration: .3 }}><Plus size={19}/></motion.span></button><AnimatePresence initial={false}><motion.div className="h-faq-answer" initial={{ height: 0, opacity: 0 }} animate={{ height: faqOpen === i ? "auto" : 0, opacity: faqOpen === i ? 1 : 0 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: reduce ? 0 : .38, ease: [.22, 1, .36, 1] }}><p>{answer}</p></motion.div></AnimatePresence></div>)}</div></div></section>
 
     <section className="h-contact h-section" id="contact"><div className="h-container"><SectionTitle label="Контакты" title="Давайте обсудим вашу поездку" copy="Напишите нам, чтобы узнать подробности о маршрутах и выбрать подходящие даты."/><div className="h-contact-grid"><div className="h-contact-info"><a href="tel:+123456789"><span>Телефон</span>+123 456 789<ArrowUpRight size={16}/></a><a href="mailto:homura@info.com"><span>Почта</span>homura@info.com<ArrowUpRight size={16}/></a><form className="h-form" onSubmit={submit}><label>Имя<input name="name" placeholder="Как к вам обращаться" required/></label><div className="h-form__row"><label>Телефон<input name="phone" type="tel" placeholder="Номер телефона" required/></label><label>Электронная почта<input name="email" type="email" placeholder="name@example.com" required/></label></div><label>Сообщение<textarea name="message" placeholder="Расскажите, какая поездка вас интересует" rows={3} required/></label><button className="h-button" type="submit">Отправить сообщение <ArrowUpRight size={17}/></button>{formState && <p className="h-form__success" role="status">Почтовое приложение откроется с подготовленным сообщением.</p>}</form></div></div></div></section>
 
