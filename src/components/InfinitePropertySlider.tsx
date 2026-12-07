@@ -1,6 +1,7 @@
 "use client";
 
 import gsap from "gsap";
+import Lenis from "lenis";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useReducedMotion } from "framer-motion";
 import Image from "next/image";
@@ -52,6 +53,7 @@ export function InfinitePropertySlider() {
     if (!root || !frameElement || !windowElement || !pastElement || !upcomingElement) return;
 
     const ease = gsap.parseEase(config.slideEase);
+    const lenis = new Lenis({ autoRaf: false, lerp: 0.16, smoothWheel: !reduceMotion });
     const playback = { value: 0 };
     let autoplay: gsap.core.Timeline | null = null;
     let manualTween: gsap.core.Tween | null = null;
@@ -204,14 +206,18 @@ export function InfinitePropertySlider() {
       updateLayout();
       showProgress(playback.value);
     };
+    const tick = (time: number) => lenis.raf(time * 1000);
 
     updateLayout();
     showProgress(0);
     startAutoplay(0);
+    gsap.ticker.add(tick);
     window.addEventListener("resize", handleResize);
 
     return () => {
       window.removeEventListener("resize", handleResize);
+      gsap.ticker.remove(tick);
+      lenis.destroy();
       autoplay?.kill();
       manualTween?.kill();
       navigate.current = () => {};
