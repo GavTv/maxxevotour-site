@@ -9,15 +9,14 @@ import { useEffect, useRef, useState } from "react";
 import { citySlides } from "@/data/homura";
 
 const config = {
-  slideEase: "power2.inOut",
+  slideEase: "none",
   imageAspectRatio: 0.75,
   thumbnailScale: 0.35,
   thumbnailGap: 12,
   frameGutter: 15,
   entryScale: 0.25,
   entryRotation: 5,
-  holdDuration: 2.2,
-  transitionDuration: 1.15,
+  transitionDuration: 2.8,
 };
 
 type Layout = {
@@ -152,7 +151,7 @@ export function InfinitePropertySlider() {
 
       citySlides.forEach((_, index) => {
         const target = startAt + index + 1;
-        const startTime = config.holdDuration + index * (config.holdDuration + config.transitionDuration);
+        const startTime = index * config.transitionDuration;
         autoplay?.to(
           playback,
           {
