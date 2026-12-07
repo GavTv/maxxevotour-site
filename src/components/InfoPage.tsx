@@ -1,0 +1,14 @@
+import Image from "next/image";
+import Link from "next/link";
+
+const pages: Record<string, { title: string; paragraphs: string[] }> = {
+  "style-guide": { title: "О проекте", paragraphs: ["Homura — авторские автомобильные путешествия по России.", "Мы объединяем города, архитектуру и красивые дороги в маршруты, которые помогают увидеть страну по-новому."] },
+  licenses: { title: "Источники", paragraphs: ["На сайте используются фирменные материалы Homura, фотографии российских городов и шрифт General Sans.", "Информация о маршрутах, датах и условиях поездки уточняется при обращении."] },
+  changelog: { title: "Обновления", paragraphs: ["Русская версия сайта о путешествиях по России: направления, карусель городов, впечатления гостей, ответы на вопросы и форма связи."] },
+  service: { title: "Путешествия по России", paragraphs: ["Авторские автомобильные маршруты", "Поездки по историческим городам", "Архитектура и культурное наследие", "Индивидуальный подбор направления"] },
+};
+
+export function InfoPage({ slug }: { slug: string }) {
+  const page = pages[slug] ?? pages["style-guide"];
+  return <main className="homura h-subpage"><header className="h-header"><div className="h-container h-header__inner"><Link className="homura-mark" href="/" aria-label="Homura — главная"><Image src="/homura/logo.svg" alt="Homura" width={158} height={42}/></Link><Link href="/" className="h-text-link">На главную</Link></div></header><div className="h-container"><p className="h-eyebrow"><span/>Путешествия по России</p><h1>{page.title}</h1>{page.paragraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)}{slug === "service" && <p><Link className="h-button" href="/#contact">Связаться с нами</Link></p>}</div></main>;
+}
