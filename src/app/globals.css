@@ -95,6 +95,31 @@
 .h-contact-grid{display:block}
 .h-contact-info{max-width:760px;margin:0 auto 52px}
 @media(max-width:600px){.h-bottom-cta{min-height:56svh}.h-cta-band--photo{min-height:88svh;padding:72px 0}.h-cta-band--photo .h-cta-band__actions{width:100%;flex-direction:column}.h-cta-band--photo .h-cta-band__actions .h-button{width:100%}}
+
+/* Camera lens city slider */
+.h-camera-scroll-track{position:relative}
+.h-camera-slider{position:sticky;top:0;width:100%;height:100svh;min-height:560px;overflow:hidden;background:var(--paper);color:var(--ink);isolation:isolate}
+.h-camera-thumbnails{position:absolute;top:0;height:100%;overflow:hidden}
+.h-camera-thumbnails--upcoming{right:0}
+.h-camera-thumbnail{position:absolute;top:50%;left:0;overflow:hidden;will-change:transform}
+.h-camera-thumbnail img{object-fit:cover}
+.h-camera-thumbnail:after{position:absolute;inset:0;background:#141414;content:"";opacity:.22}
+.h-camera-thumbnails--past .h-camera-thumbnail:after{opacity:.42}
+.h-camera-frame{position:absolute;z-index:2;padding:8px;border:1px dashed rgba(8,16,16,.38);background:var(--paper)}
+.h-camera-window{position:relative;width:100%;height:100%;overflow:hidden;background:var(--paper)}
+.h-camera-slide{position:absolute;inset:0 -1px 0 0;overflow:hidden;will-change:transform,opacity}
+.h-camera-slide-image{position:absolute;inset:-1%;will-change:transform}
+.h-camera-slide-image img{object-fit:cover}
+.h-camera-caption{position:absolute;z-index:3;right:7%;bottom:37px;left:7%;display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+.h-camera-label{display:block;margin-bottom:9px;color:var(--accent);font-size:10px;font-weight:500;letter-spacing:.16em;text-transform:uppercase}
+.h-camera-caption h2{max-width:min(54vw,560px);margin:0;font-size:clamp(23px,3vw,38px);font-weight:400;line-height:1.08;letter-spacing:-.045em}
+.h-camera-controls{display:flex;gap:9px}
+.h-camera-controls button{display:grid;width:44px;height:44px;place-items:center;border:1px solid rgba(8,16,16,.36);border-radius:50%;background:rgba(232,231,225,.86);color:var(--ink);cursor:pointer;transition:background .2s,color .2s,opacity .2s}
+.h-camera-controls button:hover:not(:disabled){background:var(--accent);color:#fff}
+.h-camera-controls button:disabled{opacity:.35;cursor:not-allowed}
+.h-camera-hint{position:absolute;right:7%;bottom:13px;color:var(--muted);font-size:9px;letter-spacing:.14em;text-transform:uppercase}
+@media(max-width:600px){.h-camera-slider{min-height:540px}.h-camera-frame{padding:6px}.h-camera-caption{right:20px;bottom:40px;left:20px;gap:12px}.h-camera-caption h2{max-width:62vw;font-size:21px}.h-camera-label{font-size:9px}.h-camera-controls{gap:6px}.h-camera-controls button{width:38px;height:38px}.h-camera-hint{right:20px;bottom:14px;font-size:8px}}
+@media(prefers-reduced-motion:reduce){.h-camera-thumbnail,.h-camera-slide,.h-camera-slide-image{will-change:auto}}
 .h-header{position:sticky;top:0;z-index:20;margin-bottom:-63px;padding:12px 0;background:rgba(232,231,225,.82);backdrop-filter:blur(12px);border-bottom-color:rgba(8,16,16,.12);color:var(--ink)}
 .h-hero{width:100%;margin:0;border-radius:0}
 @media(max-width:600px){.h-header{margin-bottom:-45px;padding:10px 0}.h-hero{margin:0;border-radius:0}}
