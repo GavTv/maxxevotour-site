@@ -99,29 +99,16 @@
 /* Camera lens city slider */
 .h-camera-scroll-track{position:relative}
 .h-camera-slider{position:relative;width:100%;height:100svh;min-height:560px;overflow:hidden;background:var(--paper);color:var(--ink);isolation:isolate}
-.h-camera-thumbnails{position:absolute;top:0;height:100%;overflow:hidden}
-.h-camera-thumbnails--upcoming{right:0}
-.h-camera-thumbnail{position:absolute;top:50%;left:0;overflow:hidden;will-change:transform}
-.h-camera-thumbnail img{object-fit:cover}
-.h-camera-thumbnail:after{position:absolute;inset:0;background:#141414;content:"";opacity:.22}
-.h-camera-thumbnails--past .h-camera-thumbnail:after{opacity:.42}
-.h-camera-frame{position:absolute;z-index:2;padding:8px;border:1px dashed rgba(8,16,16,.38);background:var(--paper)}
-.h-camera-window{position:relative;width:100%;height:100%;overflow:hidden;background:var(--paper)}
-.h-camera-slide{position:absolute;inset:0 -1px 0 0;overflow:hidden;will-change:transform,opacity}
-.h-camera-slide-image{position:absolute;inset:-1%;will-change:transform}
-.h-camera-slide-image img{object-fit:cover}
-.h-camera-caption{position:absolute;z-index:3;right:7%;bottom:37px;left:7%;display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
-.h-camera-label{display:block;margin-bottom:9px;color:var(--accent);font-size:10px;font-weight:500;letter-spacing:.16em;text-transform:uppercase}
-.h-camera-caption h2{max-width:min(54vw,560px);margin:0;font-size:clamp(23px,3vw,38px);font-weight:400;line-height:1.08;letter-spacing:-.045em}
-.h-camera-credit{display:inline-block;margin-top:7px;color:var(--muted);font-size:9px;letter-spacing:.025em}
-.h-camera-credit:hover{text-decoration:underline;text-underline-offset:3px}
-.h-camera-controls{display:flex;gap:9px}
-.h-camera-controls button{display:grid;width:44px;height:44px;place-items:center;border:1px solid rgba(8,16,16,.36);border-radius:50%;background:rgba(232,231,225,.86);color:var(--ink);cursor:pointer;transition:background .2s,color .2s,opacity .2s}
-.h-camera-controls button:hover:not(:disabled){background:var(--accent);color:#fff}
-.h-camera-controls button:disabled{opacity:.35;cursor:not-allowed}
-.h-camera-hint{position:absolute;right:7%;bottom:13px;color:var(--muted);font-size:9px;letter-spacing:.14em;text-transform:uppercase}
-@media(max-width:600px){.h-camera-slider{min-height:540px}.h-camera-frame{padding:6px}.h-camera-caption{right:20px;bottom:40px;left:20px;gap:12px}.h-camera-caption h2{max-width:62vw;font-size:21px}.h-camera-label{font-size:9px}.h-camera-controls{gap:6px}.h-camera-controls button{width:38px;height:38px}.h-camera-hint{right:20px;bottom:14px;font-size:8px}}
-@media(prefers-reduced-motion:reduce){.h-camera-thumbnail,.h-camera-slide,.h-camera-slide-image{will-change:auto}}
+.h-camera-scene{display:grid;width:100%;height:100%;min-height:inherit;place-content:center;overflow:hidden;perspective:var(--camera-perspective,35em);mask:linear-gradient(90deg,transparent,#000 12% 88%,transparent)}
+.h-camera-ring{display:grid;place-self:center;transform-style:preserve-3d;animation:h-camera-rotation 32s linear infinite;will-change:transform}
+.h-camera-ring.is-paused{animation-play-state:paused}
+.h-camera-ring--reduced{animation-duration:128s}
+@keyframes h-camera-rotation{to{transform:rotateY(1turn)}}
+.h-camera-card{--w:var(--camera-card-w,17.5em);--ba:calc(1turn / var(--n));position:relative;grid-area:1/1;width:var(--w);aspect-ratio:7/10;overflow:hidden;border-radius:clamp(.75rem,3vw,1.5em);backface-visibility:hidden;transform:rotateY(calc(var(--i) * var(--ba))) translateZ(calc(-1 * (.5 * var(--w) + .5em) / tan(.5 * var(--ba))))}
+.h-camera-card img{object-fit:cover;user-select:none;-webkit-user-drag:none}
+@media(max-width:768px){.h-camera-scene{mask:linear-gradient(90deg,transparent,#000 8% 92%,transparent);--camera-card-w:clamp(9rem,54vw,13rem);--camera-perspective:clamp(18em,72vw,28em)}.h-camera-ring{animation-duration:40s}}
+@media(max-width:480px){.h-camera-scene{--camera-card-w:clamp(7.5rem,48vw,11rem);--camera-perspective:clamp(15em,88vw,24em)}}
+@media(max-height:500px) and (orientation:landscape){.h-camera-scene{--camera-card-w:clamp(5.5rem,24vh,9rem);--camera-perspective:clamp(12em,55vh,20em)}}
 .h-hero__video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;transform:scale(1.12)}
 .h-header{position:sticky;top:0;z-index:20;margin-bottom:-63px;padding:12px 0;background:rgba(232,231,225,.82);backdrop-filter:blur(12px);border-bottom-color:rgba(8,16,16,.12);color:var(--ink)}
 .h-hero{width:100%;margin:0;border-radius:0}
