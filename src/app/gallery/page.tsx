@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { citySlides } from "@/data/homura";
+import { TicketFlip } from "@/components/TicketFlip";
 
 export const metadata = {
   title: "Галерея городов — MaxxEvo Tour",
@@ -38,17 +39,7 @@ export default function GalleryPage() {
               <Link className="h-ticket-cta" href="/#contact">Узнать о поездке <ArrowUpRight size={17} aria-hidden="true"/></Link>
             </div>
             <figure className="h-ticket-figure">
-              <div className="h-ticket-shadow h-ticket-reveal">
-                <article className="h-ticket-card h-ticket-card--coral">
-                  <div className="h-ticket-stub"><span>29—31 января</span></div>
-                  <div className="h-ticket-chamber">
-                    <Image className="h-ticket-photo" src="/images/tarusa-oka.jpg" alt="Река Ока у Тарусы, один из городов маршрута" fill sizes="(max-width: 600px) 90vw, 46vw"/>
-                    <div className="h-ticket-chamber__shade"/>
-                    <h3>Таруса</h3>
-                    <p className="h-ticket-meta">Чехов · Серпухов · Таруса</p>
-                  </div>
-                </article>
-              </div>
+              <div className="h-ticket-reveal"><TicketFlip className="h-ticket-flip--coral" label="Билет на поездку Чехов — Серпухов — Таруса" front={<div className="h-ticket-shadow"><article className="h-ticket-card h-ticket-card--coral"><div className="h-ticket-stub"><span>29—31 января</span></div><div className="h-ticket-chamber"><Image className="h-ticket-photo" src="/images/tarusa-oka.jpg" alt="Река Ока у Тарусы, один из городов маршрута" fill sizes="(max-width: 600px) 90vw, 46vw"/><div className="h-ticket-chamber__shade"/><h3>Таруса</h3><p className="h-ticket-meta">Чехов · Серпухов · Таруса</p></div></article></div>} back={<div className="h-ticket-shadow"><article className="h-ticket-card h-ticket-card--coral h-ticket-card--coral-back"><span className="h-ticket-reverse__eyebrow">Маршрут · 29–31 января 2027</span><strong>Чехов<br/>Серпухов<br/>Таруса</strong><span>Три города · одна поездка</span></article></div>}/></div>
               <figcaption>Таруса · берег Оки</figcaption>
             </figure>
           </section>
@@ -59,23 +50,7 @@ export default function GalleryPage() {
               <p>Бумага с тёплой фактурой и номером серии.</p>
             </div>
             <figure className="h-ticket-figure">
-              <div className="h-ticket-flip h-ticket-reveal" tabIndex={0} role="group" aria-label="Билет в Москву.">
-                <div className="h-ticket-flip__inner">
-                  <div className="h-ticket-flip__face h-ticket-shadow">
-                    <article className="h-ticket-card h-ticket-card--kraft">
-                      <TicketImage city={moscow} className="h-ticket-photo"/>
-                      <span className="h-ticket-kraft__no">№ 000100</span>
-                      <span className="h-ticket-kraft__city">Москва</span>
-                      <span className="h-ticket-kraft__admit">В один конец</span>
-                    </article>
-                  </div>
-                  <div className="h-ticket-flip__face h-ticket-flip__face--back h-ticket-shadow">
-                    <article className="h-ticket-card h-ticket-card--kraft h-ticket-card--back">
-                      <span>Следующая остановка</span><strong>{moscow.title}</strong><small>MaxxEvo Tour · 000100</small>
-                    </article>
-                  </div>
-                </div>
-              </div>
+              <div className="h-ticket-reveal"><TicketFlip label="Билет в Москву" front={<div className="h-ticket-shadow"><article className="h-ticket-card h-ticket-card--kraft"><TicketImage city={moscow} className="h-ticket-photo"/><span className="h-ticket-kraft__no">№ 000100</span><span className="h-ticket-kraft__city">Москва</span><span className="h-ticket-kraft__admit">В один конец</span></article></div>} back={<div className="h-ticket-shadow"><article className="h-ticket-card h-ticket-card--kraft h-ticket-card--back"><span>Следующая остановка</span><strong>{moscow.title}</strong><small>MaxxEvo Tour · 000100</small></article></div>}/></div>
             </figure>
           </section>
 
@@ -85,18 +60,7 @@ export default function GalleryPage() {
               <p>Рельефные края, вырубка сверху и двойная рамка вокруг главного кадра.</p>
             </div>
             <figure className="h-ticket-figure">
-              <div className="h-ticket-shadow h-ticket-shadow--ribbed h-ticket-reveal">
-                <article className="h-ticket-card h-ticket-card--ribbed">
-                  <div className="h-ticket-rib" aria-hidden="true"/>
-                  <div className="h-ticket-ribbed__body">
-                    <TicketImage city={petersburg} className="h-ticket-photo"/>
-                    <p className="h-ticket-ribbed__no">Билет № 000200</p>
-                    <h3>{petersburg.title.split(" · ")[0]}</h3>
-                    <p className="h-ticket-ribbed__terms">Действителен в день поездки</p>
-                  </div>
-                  <div className="h-ticket-rib" aria-hidden="true"/>
-                </article>
-              </div>
+              <div className="h-ticket-reveal"><TicketFlip className="h-ticket-flip--ribbed" label="Билет в Санкт-Петербург" front={<div className="h-ticket-shadow h-ticket-shadow--ribbed"><article className="h-ticket-card h-ticket-card--ribbed"><div className="h-ticket-rib" aria-hidden="true"/><div className="h-ticket-ribbed__body"><TicketImage city={petersburg} className="h-ticket-photo"/><p className="h-ticket-ribbed__no">Билет № 000200</p><h3>{petersburg.title.split(" · ")[0]}</h3><p className="h-ticket-ribbed__terms">Действителен в день поездки</p></div><div className="h-ticket-rib" aria-hidden="true"/></article></div>} back={<div className="h-ticket-shadow h-ticket-shadow--ribbed"><article className="h-ticket-card h-ticket-card--ribbed h-ticket-card--ribbed-back"><div className="h-ticket-rib" aria-hidden="true"/><div className="h-ticket-ribbed__body"><span>Следующая остановка</span><strong>{petersburg.title}</strong><small>Петербург · билет № 000200</small></div><div className="h-ticket-rib" aria-hidden="true"/></article></div>}/></div>
               <figcaption>Рифлёные края и билетная рамка</figcaption>
             </figure>
           </section>
@@ -107,14 +71,7 @@ export default function GalleryPage() {
               <p>Широкий формат, фотография на всю площадь и отдельная светлая полоса отрывного билета.</p>
             </div>
             <figure className="h-ticket-figure">
-              <div className="h-ticket-shadow h-ticket-shadow--banner h-ticket-reveal">
-                <article className="h-ticket-card h-ticket-card--banner">
-                  <TicketImage city={kazan} className="h-ticket-photo"/>
-                  <div className="h-ticket-banner__top"><span>000300</span><span>MaxxEvo Tour</span></div>
-                  <div className="h-ticket-banner__main"><h3>{kazan.title.split(" · ")[0]}</h3><span>Путешествие начинается</span></div>
-                  <p className="h-ticket-banner__admit">Билет в Казань</p>
-                </article>
-              </div>
+              <div className="h-ticket-reveal"><TicketFlip className="h-ticket-flip--banner" label="Билет в Казань" front={<div className="h-ticket-shadow h-ticket-shadow--banner"><article className="h-ticket-card h-ticket-card--banner"><TicketImage city={kazan} className="h-ticket-photo"/><div className="h-ticket-banner__top"><span>000300</span><span>MaxxEvo Tour</span></div><div className="h-ticket-banner__main"><h3>{kazan.title.split(" · ")[0]}</h3><span>Путешествие начинается</span></div><p className="h-ticket-banner__admit">Билет в Казань</p></article></div>} back={<div className="h-ticket-shadow h-ticket-shadow--banner"><article className="h-ticket-card h-ticket-card--banner h-ticket-card--banner-back"><span>Город на Волге</span><strong>{kazan.title}</strong><small>Билет № 000300 · MaxxEvo Tour</small></article></div>}/></div>
               <figcaption>Широкий билет · Казань</figcaption>
             </figure>
           </section>
@@ -127,13 +84,8 @@ export default function GalleryPage() {
             <div className="h-ticket-deck">
               <div className="h-ticket-deck__stage">
                 {citySlides.map((city, index) => (
-                  <div className={`h-ticket-deck__card h-ticket-deck__card--${index + 1} h-ticket-shadow`} key={city.title}>
-                    <article className="h-ticket-card h-ticket-card--gold" aria-label={`${city.title}, билет ${String(index + 1).padStart(3, "0")}`}>
-                      <TicketImage city={city} className="h-ticket-photo"/>
-                      <p className="h-ticket-gold__top">✦ MaxxEvo Tour · Россия ✦</p>
-                      <h3>{city.title.split(" · ")[0]}</h3>
-                      <p className="h-ticket-gold__foot"><span>В путь</span><span>№ {String(index + 401).padStart(6, "0")}</span></p>
-                    </article>
+                  <div className={`h-ticket-deck__card h-ticket-deck__card--${index + 1}`} key={city.title}>
+                    <TicketFlip className="h-ticket-flip--gold" label={`Билет: ${city.title}`} front={<div className="h-ticket-shadow"><article className="h-ticket-card h-ticket-card--gold"><TicketImage city={city} className="h-ticket-photo"/><p className="h-ticket-gold__top">✦ MaxxEvo Tour · Россия ✦</p><h3>{city.title.split(" · ")[0]}</h3><p className="h-ticket-gold__foot"><span>В путь</span><span>№ {String(index + 401).padStart(6, "0")}</span></p></article></div>} back={<div className="h-ticket-shadow"><article className="h-ticket-card h-ticket-card--gold h-ticket-card--gold-back"><span>Следующая остановка</span><strong>{city.title}</strong><small>MaxxEvo Tour · Россия</small><span className="h-ticket-gold__foot">Билет № {String(index + 401).padStart(6, "0")}</span></article></div>}/>
                   </div>
                 ))}
               </div>
