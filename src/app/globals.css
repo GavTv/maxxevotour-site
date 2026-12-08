@@ -208,3 +208,11 @@
   .h-3d-bar h2{font-size:18px}
   .h-section-head>p{font-size:12px;line-height:1.6}
 }
+
+.h-upcoming-trip{display:flex;align-items:center;justify-content:space-between;gap:28px;margin:0 0 42px;padding:26px 30px;border:1px solid rgba(30,73,64,.28);background:rgba(255,255,255,.32)}
+.h-upcoming-trip .h-eyebrow{margin-bottom:10px}
+.h-upcoming-trip h3{margin:0;font-size:clamp(23px,3vw,34px);font-weight:450;letter-spacing:-.045em;line-height:1.15}
+.h-upcoming-trip__details{display:flex;align-items:center;gap:26px;flex-shrink:0}
+.h-upcoming-trip__details p{margin:0;color:var(--accent);font-size:13px;letter-spacing:.04em;white-space:nowrap}
+.h-upcoming-trip__details .h-button{display:inline-flex;align-items:center;gap:14px;white-space:nowrap}
+@media(max-width:700px){.h-upcoming-trip{align-items:flex-start;flex-direction:column;gap:20px;margin-bottom:28px;padding:22px 18px}.h-upcoming-trip h3{font-size:24px}.h-upcoming-trip__details{width:100%;align-items:flex-start;flex-direction:column;gap:14px}.h-upcoming-trip__details .h-button{min-height:44px}}
