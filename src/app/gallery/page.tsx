@@ -13,7 +13,7 @@ function TicketImage({ city, className = "" }: { city: (typeof citySlides)[numbe
 }
 
 export default function GalleryPage() {
-  const [kostroma, moscow, petersburg, kazan, yaroslavl, suzdal, novgorod, nizhny] = citySlides;
+  const [, moscow, petersburg, kazan, yaroslavl, suzdal, novgorod, nizhny] = citySlides;
 
   return (
     <main className="h-ticket-showcase">
@@ -24,49 +24,42 @@ export default function GalleryPage() {
             <Link className="h-ticket-brand" href="/" aria-label="MaxxEvo Tour — главная"><span>MaxxEvo</span><small>TOUR</small></Link>
             <Link className="h-ticket-back" href="/"><ArrowLeft size={16} aria-hidden="true"/> На главную</Link>
           </div>
-          <p className="h-ticket-eyebrow">В дорогу · пять дизайнов</p>
+          <p className="h-ticket-eyebrow">Маршруты и города России</p>
           <h1>Билеты в<br/><em>путешествие</em></h1>
-          <p className="h-ticket-lede">Пять винтажных форматов, восемь городов и маршруты, которые начинаются с одного билета.</p>
-          <ul className="h-ticket-support" aria-label="Особенности галереи">
-            <li><span>Форма</span><strong className="h-ticket-flag--shape"/></li>
-            <li><span>Движение</span><strong className="h-ticket-flag--scroll"/></li>
-          </ul>
+          <p className="h-ticket-lede">Города России и маршруты, которые начинаются с одного билета.</p>
         </header>
 
         <div className="h-ticket-plates">
-          <section className="h-ticket-plate" id="coral" aria-labelledby="ticket-coral-title">
+          <section className="h-ticket-plate" id="trip" aria-labelledby="ticket-trip-title">
             <div className="h-ticket-plate__head">
-              <p className="h-ticket-tag">Дизайн 1 из 5</p>
-              <h2 id="ticket-coral-title">Отрывной билет в Кострому</h2>
-              <p>Корешок, пунктирная линия и полоса перфорации. Отрываем билет и отправляемся смотреть старые улицы.</p>
-              <p className="h-ticket-spec">Перфорация · вырубные края · тень по силуэту</p>
+              <p className="h-ticket-tag">Ближайшая поездка · 29–31 января 2027</p>
+              <h2 id="ticket-trip-title">Чехов — Серпухов — Таруса</h2>
+              <p>Три города, архитектура старых улиц и берега Оки — маршрут на зимние выходные.</p>
+              <Link className="h-ticket-cta" href="/#contact">Узнать о поездке <ArrowUpRight size={17} aria-hidden="true"/></Link>
             </div>
             <figure className="h-ticket-figure">
               <div className="h-ticket-shadow h-ticket-reveal">
                 <article className="h-ticket-card h-ticket-card--coral">
-                  <div className="h-ticket-stub"><span>В путь</span></div>
+                  <div className="h-ticket-stub"><span>29—31 января</span></div>
                   <div className="h-ticket-chamber">
-                    <TicketImage city={kostroma} className="h-ticket-photo"/>
+                    <Image className="h-ticket-photo" src="/images/tarusa-oka.jpg" alt="Река Ока у Тарусы, один из городов маршрута" fill sizes="(max-width: 600px) 90vw, 46vw"/>
                     <div className="h-ticket-chamber__shade"/>
-                    <p className="h-ticket-stars" aria-label="Пять звёзд"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></p>
-                    <h3>{kostroma.title.split(" · ")[0]}</h3>
-                    <p className="h-ticket-meta">Городской маршрут · № 000001</p>
+                    <h3>Таруса</h3>
+                    <p className="h-ticket-meta">Чехов · Серпухов · Таруса</p>
                   </div>
                 </article>
               </div>
-              <figcaption>Отрывной билет · Кострома</figcaption>
+              <figcaption>Таруса · берег Оки</figcaption>
             </figure>
           </section>
 
           <section className="h-ticket-plate" id="kraft" aria-labelledby="ticket-kraft-title">
             <div className="h-ticket-plate__head">
-              <p className="h-ticket-tag">Дизайн 2 из 5</p>
               <h2 id="ticket-kraft-title">Старинный билет с номером</h2>
-              <p>Бумага с тёплой фактурой. Наведите курсор или коснитесь карточки, чтобы увидеть обратную сторону.</p>
-              <p className="h-ticket-spec">Фактура · номер серии · переворот по нажатию</p>
+              <p>Бумага с тёплой фактурой и номером серии.</p>
             </div>
             <figure className="h-ticket-figure">
-              <div className="h-ticket-flip h-ticket-reveal" tabIndex={0} role="group" aria-label="Билет в Москву. Наведите курсор или коснитесь, чтобы перевернуть.">
+              <div className="h-ticket-flip h-ticket-reveal" tabIndex={0} role="group" aria-label="Билет в Москву.">
                 <div className="h-ticket-flip__inner">
                   <div className="h-ticket-flip__face h-ticket-shadow">
                     <article className="h-ticket-card h-ticket-card--kraft">
@@ -83,16 +76,13 @@ export default function GalleryPage() {
                   </div>
                 </div>
               </div>
-              <figcaption>Наведите или коснитесь, чтобы перевернуть билет</figcaption>
             </figure>
           </section>
 
           <section className="h-ticket-plate" id="ribbed" aria-labelledby="ticket-ribbed-title">
             <div className="h-ticket-plate__head">
-              <p className="h-ticket-tag">Дизайн 3 из 5</p>
               <h2 id="ticket-ribbed-title">Рифлёный билет в Петербург</h2>
               <p>Рельефные края, вырубка сверху и двойная рамка вокруг главного кадра.</p>
-              <p className="h-ticket-spec">Полосатая печать · верхняя вырубка · двойная рамка</p>
             </div>
             <figure className="h-ticket-figure">
               <div className="h-ticket-shadow h-ticket-shadow--ribbed h-ticket-reveal">
@@ -113,10 +103,8 @@ export default function GalleryPage() {
 
           <section className="h-ticket-plate" id="banner" aria-labelledby="ticket-banner-title">
             <div className="h-ticket-plate__head">
-              <p className="h-ticket-tag">Дизайн 4 из 5</p>
               <h2 id="ticket-banner-title">Баннерный билет в Казань</h2>
               <p>Широкий формат, фотография на всю площадь и отдельная светлая полоса отрывного билета.</p>
-              <p className="h-ticket-spec">Широкий кадр · терракотовая печать · жёсткая тень</p>
             </div>
             <figure className="h-ticket-figure">
               <div className="h-ticket-shadow h-ticket-shadow--banner h-ticket-reveal">
@@ -133,10 +121,8 @@ export default function GalleryPage() {
 
           <section className="h-ticket-plate h-ticket-plate--deck" id="deck" aria-labelledby="ticket-deck-title">
             <div className="h-ticket-plate__head">
-              <p className="h-ticket-tag">Дизайн 5 из 5</p>
               <h2 id="ticket-deck-title">Веер городских маршрутов</h2>
               <p>Билеты начинаются одной стопкой. Продолжайте прокручивать, и они раскроются веером.</p>
-              <p className="h-ticket-spec">Прилипшая сцена · анимация от прокрутки · восемь городов</p>
             </div>
             <div className="h-ticket-deck">
               <div className="h-ticket-deck__stage">
@@ -150,7 +136,6 @@ export default function GalleryPage() {
                     </article>
                   </div>
                 ))}
-                <p className="h-ticket-deck__hint">Прокрутите, чтобы раскрыть билеты</p>
               </div>
             </div>
           </section>
@@ -166,7 +151,7 @@ export default function GalleryPage() {
       <nav className="h-ticket-hud" aria-label="Разделы галереи">
         <ol>
           <li><a href="#gallery-top"><span className="h-ticket-hud__n">⌃</span><span className="h-ticket-hud__label">Начало</span></a></li>
-          <li><a href="#coral"><span className="h-ticket-hud__n">1</span><span className="h-ticket-hud__label">Кострома</span></a></li>
+          <li><a href="#trip"><span className="h-ticket-hud__n">1</span><span className="h-ticket-hud__label">Поездка</span></a></li>
           <li><a href="#kraft"><span className="h-ticket-hud__n">2</span><span className="h-ticket-hud__label">Москва</span></a></li>
           <li><a href="#ribbed"><span className="h-ticket-hud__n">3</span><span className="h-ticket-hud__label">Петербург</span></a></li>
           <li><a href="#banner"><span className="h-ticket-hud__n">4</span><span className="h-ticket-hud__label">Казань</span></a></li>
