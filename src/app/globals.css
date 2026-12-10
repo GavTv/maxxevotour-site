@@ -280,3 +280,10 @@
 @media(max-width:900px){.h-header__inner{display:grid;grid-template-columns:auto 1fr auto;gap:14px}.h-nav{display:none}.h-header__contact{display:none}.h-menu{display:grid;width:42px;height:42px;place-items:center;border:1px solid #1f453f33;border-radius:50%;background:#fff9;color:var(--ink)}.h-ticket-nav{gap:2px}.h-ticket-nav>a{padding-inline:10px}}
 @media(max-width:600px){.h-header{margin-bottom:-45px;padding:8px 0}.h-header__inner{width:calc(100% - 24px);padding:7px 10px 7px 14px;border-radius:20px}.h-ticket-topline{gap:8px}.h-ticket-brand{font-size:17px}.h-ticket-nav{gap:1px;padding:3px}.h-ticket-nav>a{min-height:38px;gap:4px;padding:8px 7px;font-size:10px}.h-ticket-nav>.h-ticket-back{padding-inline:9px}.h-ticket-nav>.h-ticket-back svg{width:13px}.h-ticket-plate__head>p:not(.h-ticket-tag){font-size:14px}.h-ticket-route{margin-top:22px}.h-ticket-trip-facts{gap:6px}.h-ticket-trip-facts>span{padding:7px 8px;font-size:9px}.h-ticket-cta--route{min-height:68px;padding-left:14px}.h-ticket-cta__copy strong{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.h-nav__road svg,.h-mobile-nav__road svg{animation:none}}
+
+@media(max-width:700px){
+  .h-header__inner .h-menu{grid-column:3;justify-self:end}
+  .h-properties.h-section{padding-bottom:32px}
+  .h-camera-slider{height:clamp(230px,30svh,270px);min-height:230px}
+  .h-camera-scroll-track+.h-testimonials{padding-top:28px;padding-bottom:48px}
+}
