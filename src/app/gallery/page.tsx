@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, CarFront, MapPin } from "lucide-react";
 import { citySlides } from "@/data/homura";
 import { TicketFlip } from "@/components/TicketFlip";
 
@@ -23,7 +23,7 @@ export default function GalleryPage() {
         <header className="h-ticket-hero" id="gallery-top">
           <div className="h-ticket-topline">
             <Link className="h-ticket-brand" href="/" aria-label="MaxxEvo Tour — главная"><span>MaxxEvo</span><small>TOUR</small></Link>
-            <Link className="h-ticket-back" href="/"><ArrowLeft size={16} aria-hidden="true"/> На главную</Link>
+            <nav className="h-ticket-nav" aria-label="Навигация по маршрутам"><Link href="#trip"><span>01</span> Поездка</Link><Link href="#deck"><span>02</span> Города</Link><Link className="h-ticket-back" href="/"><ArrowLeft size={15} aria-hidden="true"/> На главную</Link></nav>
           </div>
           <p className="h-ticket-eyebrow">Маршруты и города России</p>
           <h1>Билеты в<br/><em>путешествие</em></h1>
@@ -33,10 +33,12 @@ export default function GalleryPage() {
         <div className="h-ticket-plates">
           <section className="h-ticket-plate" id="trip" aria-labelledby="ticket-trip-title">
             <div className="h-ticket-plate__head">
-              <p className="h-ticket-tag">Наша следующая поездка · 29–31 января 2027</p>
+              <p className="h-ticket-tag">Наша следующая поездка</p>
               <h2 id="ticket-trip-title">Чехов — Серпухов — Таруса</h2>
-              <p>Три города, архитектура старых улиц и берега Оки — маршрут на зимние выходные.</p>
-              <Link className="h-ticket-cta" href="https://t.me/maxxevotour" target="_blank" rel="noreferrer">Присоединиться и посмотреть маршрут: maxxevotour <ArrowUpRight size={17} aria-hidden="true"/></Link>
+              <p>Три зимних дня за рулём: Чехов, Серпухов и Таруса. Исторические улицы, культурные места и просторные виды на Оку — маршрут, в котором дорога становится частью путешествия.</p>
+              <ul className="h-ticket-route" aria-label="Города маршрута"><li><span>01</span><strong>Чехов</strong></li><li><span>02</span><strong>Серпухов</strong></li><li><span>03</span><strong>Таруса</strong></li></ul>
+              <div className="h-ticket-trip-facts"><span><MapPin size={14} aria-hidden="true"/>29–31 января 2027</span><span><CarFront size={15} aria-hidden="true"/>Автопутешествие</span></div>
+              <Link className="h-ticket-cta h-ticket-cta--route" href="https://t.me/maxxevotour" target="_blank" rel="noreferrer"><span className="h-ticket-cta__copy"><strong>Присоединиться и посмотреть маршрут</strong><small>Telegram · maxxevotour</small></span><span className="h-ticket-cta__icon"><ArrowUpRight size={20} aria-hidden="true"/></span></Link>
             </div>
             <figure className="h-ticket-figure">
               <div className="h-ticket-reveal"><TicketFlip className="h-ticket-flip--coral" label="Билет на поездку Чехов — Серпухов — Таруса" front={<div className="h-ticket-shadow"><article className="h-ticket-card h-ticket-card--coral"><div className="h-ticket-stub"><span>29—31 января</span></div><div className="h-ticket-chamber"><Image className="h-ticket-photo" src="/images/tarusa-oka.jpg" alt="Река Ока у Тарусы, один из городов маршрута" fill sizes="(max-width: 600px) 90vw, 46vw"/><div className="h-ticket-chamber__shade"/><h3>Таруса</h3><p className="h-ticket-meta">Чехов · Серпухов · Таруса</p></div></article></div>} back={<div className="h-ticket-shadow"><article className="h-ticket-card h-ticket-card--coral h-ticket-card--coral-back"><span className="h-ticket-reverse__eyebrow">Маршрут · 29–31 января 2027</span><strong>Чехов<br/>Серпухов<br/>Таруса</strong><span>Три города · одна поездка</span></article></div>}/></div>
