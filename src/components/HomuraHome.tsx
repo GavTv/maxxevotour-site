@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowDownRight, ArrowUpRight, CarFront, Menu, X } from "lucide-react";
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useRef, useState } from "react";
 import { PropertyCards } from "@/components/HomuraSections";
 import { Reveal } from "@/components/Reveal";
 import { testimonials } from "@/data/homura";
@@ -19,6 +19,25 @@ function Header() {
 function Eyebrow({ children }: { children: React.ReactNode }) { return <p className="h-eyebrow"><span/>{children}</p>; }
 function SectionTitle({ label, title, copy }: { label: string; title: string; copy?: string }) { return <motion.div className="h-section-head" variants={reveal} initial="hidden" whileInView="visible" viewport={{ once: false, amount: .2 }} transition={{ duration: .8, ease: [.22, 1, .36, 1] }}><div><Eyebrow>{label}</Eyebrow><h2>{title}</h2></div>{copy && <p>{copy}</p>}</motion.div>; }
 
+function HeroVideo() {
+  const video = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const element = video.current;
+    if (!element) return;
+    const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+    if (saveData || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    element.src = window.matchMedia("(max-width: 900px)").matches
+      ? "/videos/travel-loop-mobile.mp4"
+      : "/videos/travel-loop.mp4";
+    element.load();
+    void element.play().catch(() => {});
+  }, []);
+
+  return <video ref={video} className="h-hero__video" autoPlay muted loop playsInline preload="none" poster="/images/travel-loop-poster.jpg" aria-hidden="true"/>;
+}
+
 export function HomuraHome({ slider }: { slider: React.ReactNode }) {
   const reduce = useReducedMotion(); const [formState, setFormState] = useState(false);
   function submit(event: FormEvent<HTMLFormElement>) {
@@ -28,7 +47,7 @@ export function HomuraHome({ slider }: { slider: React.ReactNode }) {
     window.location.href = `mailto:homura@info.com?subject=${subject}&body=${body}`; setFormState(true);
   }
   return <main className="homura">
-    <Header/><section className="h-hero" id="top"><video className="h-hero__video" autoPlay muted loop playsInline preload="metadata" poster="/images/travel-loop-poster.jpg" aria-hidden="true"><source src="/videos/travel-loop.mp4" type="video/mp4"/></video><div className="h-hero__shade"/><div className="h-container h-hero__content"><motion.div initial={reduce ? false : "hidden"} whileInView="visible" viewport={{ once: false, amount: .25 }} variants={{ visible: { transition: { staggerChildren: reduce ? 0 : .14, delayChildren: .18 } } }}><motion.p className="h-hero__eyebrow" variants={reveal}>Авторские путешествия по России</motion.p><motion.h1 variants={reveal}>Откройте Россию<br/><em>с новой стороны</em></motion.h1><motion.p className="h-hero__copy" variants={reveal}>Города, старинные улицы и красивые дороги страны — в путешествиях, которые хочется вспоминать.</motion.p><motion.a className="h-button h-button--light" href="#properties" variants={reveal}>Выбрать маршрут <ArrowUpRight size={17}/></motion.a></motion.div><motion.div className="h-hero__note" initial={{ opacity: 0, x: 20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: false, amount: .25 }} transition={{ delay: 1.05, duration: .7 }}>Новые места.<br/>Яркие впечатления.</motion.div></div><motion.a className="h-scroll" href="#properties" initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: false, amount: .25 }} transition={{ delay: 1.2 }}><span>Листайте, чтобы открыть</span><ArrowDownRight size={16}/></motion.a></section>
+    <Header/><section className="h-hero" id="top"><HeroVideo/><div className="h-hero__shade"/><div className="h-container h-hero__content"><motion.div initial={reduce ? false : "hidden"} whileInView="visible" viewport={{ once: false, amount: .25 }} variants={{ visible: { transition: { staggerChildren: reduce ? 0 : .14, delayChildren: .18 } } }}><motion.p className="h-hero__eyebrow" variants={reveal}>Авторские путешествия по России</motion.p><motion.h1 variants={reveal}>Откройте Россию<br/><em>с новой стороны</em></motion.h1><motion.p className="h-hero__copy" variants={reveal}>Города, старинные улицы и красивые дороги страны — в путешествиях, которые хочется вспоминать.</motion.p><motion.a className="h-button h-button--light" href="#properties" variants={reveal}>Выбрать маршрут <ArrowUpRight size={17}/></motion.a></motion.div><motion.div className="h-hero__note" initial={{ opacity: 0, x: 20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: false, amount: .25 }} transition={{ delay: 1.05, duration: .7 }}>Новые места.<br/>Яркие впечатления.</motion.div></div><motion.a className="h-scroll" href="#properties" initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: false, amount: .25 }} transition={{ delay: 1.2 }}><span>Листайте, чтобы открыть</span><ArrowDownRight size={16}/></motion.a></section>
 
     <section className="h-properties h-section" id="properties"><div className="h-container"><SectionTitle label="Города" title="Россия начинается с путешествия" copy="Выбирайте города и маршруты, чтобы увидеть архитектуру, атмосферу и красоту разных уголков страны."/><PropertyCards/></div></section>
     {slider}

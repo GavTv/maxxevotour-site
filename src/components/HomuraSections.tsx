@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { motion } from "framer-motion";
 import { useEffect, useRef } from "react";
@@ -9,6 +8,7 @@ import { properties } from "@/data/homura";
 export function PropertyCards() {
   const grid = useRef<HTMLDivElement>(null);
   useEffect(() => {
+    if (!window.matchMedia("(min-width: 901px) and (hover: hover) and (pointer: fine)").matches) return;
     let frame = 0;
     const update = () => {
       cancelAnimationFrame(frame);
@@ -24,5 +24,5 @@ export function PropertyCards() {
     update(); window.addEventListener("scroll", update, { passive: true }); window.addEventListener("resize", update);
     return () => { cancelAnimationFrame(frame); window.removeEventListener("scroll", update); window.removeEventListener("resize", update); };
   }, []);
-  return <div className="h-property-grid" ref={grid}>{properties.map((property, index) => <motion.a className="h-property" href="#contact" key={property.title} initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: false, amount: .14 }} transition={{ duration: .9, ease: [.22, 1, .36, 1], delay: index % 2 * .08 }}><div className="h-property__image"><Image src={property.image} alt={property.title} fill sizes="(max-width: 650px) 100vw, 50vw"/><span className="h-property__shade"/><h3>{property.title}</h3><span className="h-property__arrow"><ArrowUpRight size={20}/></span></div></motion.a>)}</div>;
+  return <div className="h-property-grid" ref={grid}>{properties.map((property, index) => <motion.a className="h-property" href="#contact" key={property.title} initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: false, amount: .14 }} transition={{ duration: .9, ease: [.22, 1, .36, 1], delay: index % 2 * .08 }}><div className="h-property__image"><picture className="h-property-picture"><source media="(max-width: 900px)" srcSet={property.image.replace("/images/", "/images/mobile-wide/").replace(/\.jpg$/, ".webp")} type="image/webp"/><img src={property.image} alt={property.title} loading="lazy" decoding="async"/></picture><span className="h-property__shade"/><h3>{property.title}</h3><span className="h-property__arrow"><ArrowUpRight size={20}/></span></div></motion.a>)}</div>;
 }
