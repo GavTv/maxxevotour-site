@@ -4,7 +4,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "MaxxEvo Tour",
-  description: "Авторские автомобильные путешествия по городам и красивым местам России.",
+  description: "Авторские автопутешествия по России на спортивных, классических и любимых автомобилях.",
   applicationName: "MaxxEvo Tour",
 };
 

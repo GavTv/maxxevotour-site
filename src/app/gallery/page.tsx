@@ -33,10 +33,10 @@ export default function GalleryPage() {
         <div className="h-ticket-plates">
           <section className="h-ticket-plate" id="trip" aria-labelledby="ticket-trip-title">
             <div className="h-ticket-plate__head">
-              <p className="h-ticket-tag">Ближайшая поездка · 29–31 января 2027</p>
+              <p className="h-ticket-tag">Наша следующая поездка · 29–31 января 2027</p>
               <h2 id="ticket-trip-title">Чехов — Серпухов — Таруса</h2>
               <p>Три города, архитектура старых улиц и берега Оки — маршрут на зимние выходные.</p>
-              <Link className="h-ticket-cta" href="/#contact">Узнать о поездке <ArrowUpRight size={17} aria-hidden="true"/></Link>
+              <Link className="h-ticket-cta" href="https://t.me/maxxevotour" target="_blank" rel="noreferrer">Присоединиться и посмотреть маршрут: maxxevotour <ArrowUpRight size={17} aria-hidden="true"/></Link>
             </div>
             <figure className="h-ticket-figure">
               <div className="h-ticket-reveal"><TicketFlip className="h-ticket-flip--coral" label="Билет на поездку Чехов — Серпухов — Таруса" front={<div className="h-ticket-shadow"><article className="h-ticket-card h-ticket-card--coral"><div className="h-ticket-stub"><span>29—31 января</span></div><div className="h-ticket-chamber"><Image className="h-ticket-photo" src="/images/tarusa-oka.jpg" alt="Река Ока у Тарусы, один из городов маршрута" fill sizes="(max-width: 600px) 90vw, 46vw"/><div className="h-ticket-chamber__shade"/><h3>Таруса</h3><p className="h-ticket-meta">Чехов · Серпухов · Таруса</p></div></article></div>} back={<div className="h-ticket-shadow"><article className="h-ticket-card h-ticket-card--coral h-ticket-card--coral-back"><span className="h-ticket-reverse__eyebrow">Маршрут · 29–31 января 2027</span><strong>Чехов<br/>Серпухов<br/>Таруса</strong><span>Три города · одна поездка</span></article></div>}/></div>
