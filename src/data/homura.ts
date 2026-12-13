@@ -1,10 +1,3 @@
-export const properties = [
-  { title: "Белые храмы Костромы", image: "/images/trips/ples-kostroma-rybinsk/kostroma-church.webp", href: "/gallery/ples-kostroma-rybinsk/", type: "Городской маршрут", description: "Кадры из поездки Плёс — Кострома — Рыбинск." },
-  { title: "Улицы старого города", image: "/images/old-street.jpg", href: "#contact", type: "Архитектура и история", description: "Дорога по историческому центру с остановками у знаковых мест." },
-  { title: "Деревянное зодчество", image: "/images/wooden-church.jpg", href: "#contact", type: "Культура и наследие", description: "Знакомство с самобытной архитектурой и историей русских городов." },
-  { title: "Городские истории", image: "/images/town-hall.jpg", href: "#contact", type: "Поездка на выходные", description: "Неспешное путешествие по площадям, набережным и старым кварталам." },
-];
-
 export const citySlides = [
   { title: "Кострома · белые храмы", image: "/images/white-church.jpg", credit: "", license: "", source: "" },
   { title: "Москва · кремлёвская набережная", image: "/images/moscow-river.jpg", credit: "Anton Zelenov", license: "CC BY 3.0", source: "https://commons.wikimedia.org/wiki/File:View_to_Moscow_river_from_Bolshoy_Moskvoretsky_Bridge.jpg" },
