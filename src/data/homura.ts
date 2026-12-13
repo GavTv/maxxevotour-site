@@ -1,8 +1,8 @@
 export const properties = [
-  { title: "Белые храмы Костромы", image: "/images/white-church.jpg", type: "Городской маршрут", description: "Прогулка среди старинных храмов, тихих улиц и волжских пейзажей." },
-  { title: "Улицы старого города", image: "/images/old-street.jpg", type: "Архитектура и история", description: "Дорога по историческому центру с остановками у знаковых мест." },
-  { title: "Деревянное зодчество", image: "/images/wooden-church.jpg", type: "Культура и наследие", description: "Знакомство с самобытной архитектурой и историей русских городов." },
-  { title: "Городские истории", image: "/images/town-hall.jpg", type: "Поездка на выходные", description: "Неспешное путешествие по площадям, набережным и старым кварталам." },
+  { title: "Белые храмы Костромы", image: "/images/trips/ples-kostroma-rybinsk/kostroma-church.webp", href: "/gallery/ples-kostroma-rybinsk/", type: "Городской маршрут", description: "Кадры из поездки Плёс — Кострома — Рыбинск." },
+  { title: "Улицы старого города", image: "/images/old-street.jpg", href: "#contact", type: "Архитектура и история", description: "Дорога по историческому центру с остановками у знаковых мест." },
+  { title: "Деревянное зодчество", image: "/images/wooden-church.jpg", href: "#contact", type: "Культура и наследие", description: "Знакомство с самобытной архитектурой и историей русских городов." },
+  { title: "Городские истории", image: "/images/town-hall.jpg", href: "#contact", type: "Поездка на выходные", description: "Неспешное путешествие по площадям, набережным и старым кварталам." },
 ];
 
 export const citySlides = [

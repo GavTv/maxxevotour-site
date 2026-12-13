@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1536" viewBox="0 0 1024 1536">
+  <defs>
+    <clipPath id="badge-circle"><circle cx="158" cy="159" r="112"/></clipPath>
+    <filter id="shadow" x="-25%" y="-30%" width="150%" height="170%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="4"/>
+      <feOffset dx="2" dy="5"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".65"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <g filter="url(#shadow)">
+    <circle cx="158" cy="159" r="116" fill="#eff18a" stroke="#101820" stroke-width="5"/>
+    <g clip-path="url(#badge-circle)" stroke="#101820" stroke-width="4" opacity=".8">
+      <path d="M15 75 110 -20 M0 110 145 -35 M-5 150 180 -35 M-5 190 220 -35 M10 235 245 0 M55 275 275 55 M100 300 300 100 M145 310 310 145 M190 310 310 190 M235 300 300 235"/>
+    </g>
+    <text x="158" y="175" text-anchor="middle" fill="#111318" font-family="Georgia,serif" font-size="50" font-style="italic" font-weight="700">MaxxEvo</text>
+    <text x="158" y="226" text-anchor="middle" fill="#111318" font-family="Arial,sans-serif" font-size="43" font-weight="900" letter-spacing="1">TOUR</text>
+  </g>
+
+  <g text-anchor="middle" filter="url(#shadow)" font-family="Arial,sans-serif" font-weight="900">
+    <text x="645" y="113" fill="#fff9e8" stroke="#142c49" stroke-width="7" paint-order="stroke" font-size="75" letter-spacing="1">СТАРТ 2027</text>
+    <text x="645" y="207" fill="#fff9e8" stroke="#142c49" stroke-width="5" paint-order="stroke" font-size="43" letter-spacing="2">ЧЕХОВ · СЕРПУХОВ</text>
+    <text x="645" y="296" fill="#ef4328" stroke="#fff9e8" stroke-width="6" paint-order="stroke" font-size="78" letter-spacing="3">ТАРУСА</text>
+    <path d="M392 322h506" stroke="#25bd63" stroke-width="8"/>
+    <path d="M392 335h506" stroke="#fff9e8" stroke-width="8"/>
+    <path d="M392 348h506" stroke="#ef4328" stroke-width="8"/>
+  </g>
+
+  <text x="512" y="1455" text-anchor="middle" fill="#fff9e8" stroke="#142c49" stroke-width="7" paint-order="stroke" font-family="Arial,sans-serif" font-size="56" font-weight="900" letter-spacing="3" filter="url(#shadow)">29—31 ЯНВАРЯ</text>
+</svg>

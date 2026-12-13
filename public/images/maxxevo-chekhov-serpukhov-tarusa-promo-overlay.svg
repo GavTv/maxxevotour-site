@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1536" viewBox="0 0 1024 1536">
+  <defs>
+    <linearGradient id="sky-shade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0c2e40" stop-opacity=".76"/>
+      <stop offset=".63" stop-color="#0c2e40" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#0c2e40" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="soft-shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="8"/>
+      <feOffset dy="5"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".38"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="1024" height="750" fill="url(#sky-shade)"/>
+  <rect x="26" y="26" width="972" height="1484" rx="8" fill="none" stroke="#fff4d8" stroke-opacity=".78" stroke-width="3"/>
+
+  <g filter="url(#soft-shadow)">
+    <path d="M355 42h314a26 26 0 0 1 26 26v96c0 27-75 66-183 92-108-26-183-65-183-92V68a26 26 0 0 1 26-26Z" fill="#173a33" stroke="#f3d9a6" stroke-width="5"/>
+    <text x="512" y="112" fill="#fff4d8" text-anchor="middle" font-family="Georgia,serif" font-size="49" font-style="italic" font-weight="700" letter-spacing="-2">MaxxEvo</text>
+    <text x="512" y="167" fill="#f3d9a6" text-anchor="middle" font-family="Arial,sans-serif" font-size="32" font-weight="800" letter-spacing="10">TOUR</text>
+    <path d="M433 184h158m-144 12c25 4 49 9 65 17 20-8 43-13 68-17" fill="none" stroke="#f3d9a6" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <g text-anchor="middle" filter="url(#soft-shadow)">
+    <rect x="304" y="260" width="416" height="80" rx="40" fill="#b73820" stroke="#fff4d8" stroke-width="3"/>
+    <text x="512" y="314" fill="#fff8eb" font-family="Arial,sans-serif" font-size="43" font-weight="900" letter-spacing="3">СТАРТ 2027</text>
+    <path d="M260 370h504v166H260Z" fill="#173a33" fill-opacity=".76" stroke="#f3d9a6" stroke-width="2"/>
+    <text x="512" y="436" fill="#fff4d8" font-family="Arial,sans-serif" font-size="49" font-weight="800" letter-spacing="1">ЧЕХОВ · СЕРПУХОВ</text>
+    <text x="512" y="512" fill="#f3d9a6" font-family="Georgia,serif" font-size="73" font-style="italic" font-weight="700" letter-spacing="1">ТАРУСА</text>
+    <text x="512" y="604" fill="#fff4d8" font-family="Arial,sans-serif" font-size="20" font-weight="700" letter-spacing="5">ТРИ ГОРОДА · ОДНА ДОРОГА</text>
+  </g>
+
+  <g text-anchor="middle" filter="url(#soft-shadow)">
+    <rect x="252" y="1370" width="520" height="92" rx="46" fill="#b73820" fill-opacity=".97" stroke="#fff4d8" stroke-width="3"/>
+    <text x="512" y="1428" fill="#fff8eb" font-family="Arial,sans-serif" font-size="34" font-weight="900" letter-spacing="2">29—31 ЯНВАРЯ</text>
+    <text x="512" y="1452" fill="#fff8eb" font-family="Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="5">ЧЕХОВ · СЕРПУХОВ · ТАРУСА</text>
+  </g>
+</svg>
