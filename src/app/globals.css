@@ -303,20 +303,37 @@
 }
 
 .h-album-card{position:relative;display:block;min-height:clamp(340px,43vw,590px);aspect-ratio:2.05;overflow:hidden;background:#24332f;color:#fff;isolation:isolate}
-.h-album-card>picture{position:absolute;inset:0;display:block;z-index:-2}
+.h-album-card>picture{position:absolute;inset:0;display:block;z-index:0}
 .h-album-card>picture img{width:100%;height:100%;object-fit:cover;object-position:center 55%;transition:transform .8s cubic-bezier(.22,1,.36,1)}
 .h-album-card:hover>picture img{transform:scale(1.035)}
-.h-album-card__shade{position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,#081310a8 0%,#08131055 45%,transparent 78%),linear-gradient(0deg,#081310a8 0%,transparent 55%)}
-.h-album-card__meta{position:absolute;top:clamp(20px,3vw,40px);left:clamp(20px,3vw,40px);padding:10px 14px;border:1px solid #ffffff80;border-radius:999px;background:#101b194a;color:#fff;font-size:10px;letter-spacing:.13em;text-transform:uppercase;backdrop-filter:blur(8px)}
-.h-album-card__action{position:absolute;right:clamp(20px,3vw,40px);bottom:clamp(20px,3vw,40px);left:clamp(20px,3vw,40px);display:flex;align-items:center;justify-content:space-between;gap:20px;font-size:clamp(22px,3.2vw,42px);letter-spacing:-.04em}
+.h-album-card__shade{position:absolute;z-index:1;inset:0;background:linear-gradient(90deg,#081310a8 0%,#08131055 45%,transparent 78%),linear-gradient(0deg,#081310a8 0%,transparent 55%)}
+.h-album-card__meta{position:absolute;z-index:2;top:clamp(20px,3vw,40px);left:clamp(20px,3vw,40px);padding:10px 14px;border:1px solid #ffffff80;border-radius:999px;background:#101b194a;color:#fff;font-size:10px;letter-spacing:.13em;text-transform:uppercase;backdrop-filter:blur(8px)}
+.h-album-card__action{position:absolute;z-index:2;right:clamp(20px,3vw,40px);bottom:clamp(20px,3vw,40px);left:clamp(20px,3vw,40px);display:flex;align-items:center;justify-content:space-between;gap:20px;font-size:clamp(22px,3.2vw,42px);letter-spacing:-.04em}
 .h-album-card__action>span{display:grid;width:54px;height:54px;flex:none;place-items:center;border-radius:50%;background:#c9efda;color:#17382f;transition:transform .25s}
 .h-album-card:hover .h-album-card__action>span{transform:rotate(45deg)}
+.h-album-card__action{font-size:clamp(24px,3.4vw,44px)}
+.h-albums-title{margin:0 0 42px;text-align:center;font-size:clamp(38px,5vw,60px);font-weight:400;line-height:1.04;letter-spacing:-.06em}
+.h-mission{background:var(--paper)}
+.h-mission__grid{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);align-items:center;gap:clamp(40px,8vw,112px)}
+.h-mission__photo{width:100%;max-width:500px;aspect-ratio:.77;overflow:hidden;background:#d3d4ce}
+.h-mission__photo img{width:100%;height:100%;object-fit:cover;object-position:center 52%}
+.h-mission__copy{max-width:700px}
+.h-mission__copy .h-eyebrow{margin-bottom:20px}
+.h-mission__copy h2{max-width:680px;margin:0;font-size:clamp(42px,5.1vw,68px);font-weight:400;line-height:1.04;letter-spacing:-.065em}
+.h-mission__copy>p:not(.h-eyebrow){max-width:610px;margin:24px 0 0;color:var(--grey);font-size:15px;line-height:1.75}
+.h-mission__copy .h-text-link{margin-top:30px}
 @media(max-width:700px){
   .h-album-card{min-height:0;aspect-ratio:.96}
   .h-album-card>picture img{object-position:center 58%}
-  .h-album-card__meta{top:16px;left:16px;padding:8px 10px;font-size:8px;letter-spacing:.1em}
   .h-album-card__action{right:16px;bottom:16px;left:16px;font-size:clamp(20px,6vw,27px)}
   .h-album-card__action>span{width:46px;height:46px}
+  .h-albums-title{margin-bottom:28px;font-size:clamp(36px,10vw,48px)}
+  .h-mission.h-section{padding:80px 0}
+  .h-mission__grid{grid-template-columns:1fr;gap:34px}
+  .h-mission__photo{max-width:none;aspect-ratio:.92}
+  .h-mission__copy h2{font-size:clamp(38px,10vw,52px)}
+  .h-mission__copy>p:not(.h-eyebrow){margin-top:18px;font-size:14px}
+  .h-mission__copy .h-text-link{margin-top:24px}
 }
 
 .trip-albums{min-height:100svh;background:var(--paper);color:var(--ink)}
@@ -330,11 +347,11 @@
 .trip-albums__intro>p:last-child{max-width:360px;margin:0 0 5px;color:var(--grey);font-size:14px;line-height:1.7}
 .trip-albums__grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:26px}
 .trip-album-card{display:block;min-width:0}.trip-album-card__image{position:relative;aspect-ratio:1.42;overflow:hidden;background:#d3d4ce;color:#fff;isolation:isolate}
-.trip-album-card__image picture{position:absolute;z-index:-2;inset:0;display:block}.trip-album-card__image img{object-fit:cover;object-position:center 55%;transition:transform .75s cubic-bezier(.22,1,.36,1)}
+.trip-album-card__image picture{position:absolute;z-index:0;inset:0;display:block}.trip-album-card__image img{object-fit:cover;object-position:center 55%;transition:transform .75s cubic-bezier(.22,1,.36,1)}
 .trip-album-card:hover .trip-album-card__image img{transform:scale(1.035)}
-.trip-album-card__shade{position:absolute;z-index:-1;inset:0;background:linear-gradient(180deg,#07110f00 38%,#07110f9c 100%)}
-.trip-album-card__count{position:absolute;top:15px;left:15px;padding:8px 11px;border:1px solid #ffffff80;border-radius:999px;background:#101b194a;font-size:9px;letter-spacing:.12em;text-transform:uppercase;backdrop-filter:blur(8px)}
-.trip-album-card__open{position:absolute;right:15px;bottom:15px;left:20px;display:flex;align-items:center;justify-content:space-between;gap:14px;font-size:14px}
+.trip-album-card__shade{position:absolute;z-index:1;inset:0;background:linear-gradient(180deg,#07110f00 38%,#07110f9c 100%)}
+.trip-album-card__count{position:absolute;z-index:2;top:15px;left:15px;padding:8px 11px;border:1px solid #ffffff80;border-radius:999px;background:#101b194a;font-size:9px;letter-spacing:.12em;text-transform:uppercase;backdrop-filter:blur(8px)}
+.trip-album-card__open{position:absolute;z-index:2;right:15px;bottom:15px;left:20px;display:flex;align-items:center;justify-content:space-between;gap:14px;font-size:14px}
 .trip-album-card__open>span{display:grid;width:42px;height:42px;place-items:center;border-radius:50%;background:#c9efda;color:#17382f;transition:transform .25s}.trip-album-card:hover .trip-album-card__open>span{transform:rotate(45deg)}
 .trip-album-card__details{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:17px 0;border-bottom:1px solid var(--line)}
 .trip-album-card__details p{margin:0 0 6px;color:var(--muted);font-size:9px;letter-spacing:.12em;text-transform:uppercase}
