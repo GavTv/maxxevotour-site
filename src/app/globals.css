@@ -319,6 +319,42 @@
   .h-album-card__action>span{width:46px;height:46px}
 }
 
+.trip-albums{min-height:100svh;background:var(--paper);color:var(--ink)}
+.trip-albums__header{display:flex;align-items:center;justify-content:space-between;padding:22px clamp(20px,5vw,72px);border-bottom:1px solid var(--line)}
+.trip-albums__brand{display:grid;gap:2px;line-height:1}.trip-albums__brand strong{font-size:20px;letter-spacing:-.05em}.trip-albums__brand span{font-size:9px;font-weight:600;letter-spacing:.35em}
+.trip-albums__back{display:inline-flex;align-items:center;gap:8px;color:var(--muted);font-size:12px;transition:color .2s}.trip-albums__back:hover{color:var(--accent)}
+.trip-albums__main{width:min(1320px,calc(100% - 88px));margin:0 auto;padding:clamp(64px,9svh,112px) 0 84px}
+.trip-albums__intro{display:grid;grid-template-columns:1fr .8fr;align-items:end;gap:18px 48px;margin-bottom:54px}
+.trip-albums__eyebrow{grid-column:1/-1;display:flex;align-items:center;gap:11px;margin:0;color:var(--accent);font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase}.trip-albums__eyebrow:before{width:26px;height:1px;background:currentColor;content:""}
+.trip-albums__intro h1{margin:0;font-size:clamp(52px,7vw,88px);font-weight:400;line-height:.98;letter-spacing:-.07em}.trip-albums__intro h1 em{color:var(--accent);font-weight:400}
+.trip-albums__intro>p:last-child{max-width:360px;margin:0 0 5px;color:var(--grey);font-size:14px;line-height:1.7}
+.trip-albums__grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:26px}
+.trip-album-card{display:block;min-width:0}.trip-album-card__image{position:relative;aspect-ratio:1.42;overflow:hidden;background:#d3d4ce;color:#fff;isolation:isolate}
+.trip-album-card__image picture{position:absolute;z-index:-2;inset:0;display:block}.trip-album-card__image img{object-fit:cover;object-position:center 55%;transition:transform .75s cubic-bezier(.22,1,.36,1)}
+.trip-album-card:hover .trip-album-card__image img{transform:scale(1.035)}
+.trip-album-card__shade{position:absolute;z-index:-1;inset:0;background:linear-gradient(180deg,#07110f00 38%,#07110f9c 100%)}
+.trip-album-card__count{position:absolute;top:15px;left:15px;padding:8px 11px;border:1px solid #ffffff80;border-radius:999px;background:#101b194a;font-size:9px;letter-spacing:.12em;text-transform:uppercase;backdrop-filter:blur(8px)}
+.trip-album-card__open{position:absolute;right:15px;bottom:15px;left:20px;display:flex;align-items:center;justify-content:space-between;gap:14px;font-size:14px}
+.trip-album-card__open>span{display:grid;width:42px;height:42px;place-items:center;border-radius:50%;background:#c9efda;color:#17382f;transition:transform .25s}.trip-album-card:hover .trip-album-card__open>span{transform:rotate(45deg)}
+.trip-album-card__details{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:17px 0;border-bottom:1px solid var(--line)}
+.trip-album-card__details p{margin:0 0 6px;color:var(--muted);font-size:9px;letter-spacing:.12em;text-transform:uppercase}
+.trip-album-card__details h2{margin:0;font-size:clamp(17px,1.7vw,22px);font-weight:400;letter-spacing:-.035em}
+.trip-album-card__details>svg{flex:none;color:var(--accent);transition:transform .2s}.trip-album-card:hover .trip-album-card__details>svg{transform:translate(3px,-3px)}
+.trip-albums__footer{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px clamp(20px,5vw,72px);border-top:1px solid var(--line);color:var(--muted);font-size:10px}
+.trip-albums__footer a{display:inline-flex;align-items:center;gap:8px;color:var(--accent)}
+@media(max-width:700px){
+  .trip-albums__header{padding:17px 20px}
+  .trip-albums__main{width:calc(100% - 40px);padding:56px 0 48px}
+  .trip-albums__intro{grid-template-columns:1fr;gap:16px;margin-bottom:30px}
+  .trip-albums__eyebrow{grid-column:1}
+  .trip-albums__intro h1{font-size:clamp(48px,12vw,64px)}
+  .trip-albums__intro>p:last-child{font-size:13px}
+  .trip-albums__grid{grid-template-columns:1fr;gap:20px}
+  .trip-album-card__image{aspect-ratio:1.18}
+  .trip-album-card__details{padding:13px 0}
+  .trip-albums__footer{align-items:flex-start;flex-direction:column;padding:19px 20px}
+}
+
 /* Keep the square artwork and its printed lettering inside the perforated ticket. */
 .h-ticket-chamber--poster {
   padding: 0;
