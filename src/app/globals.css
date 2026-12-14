@@ -270,6 +270,12 @@
 .h-ticket-trip-facts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
 .h-ticket-trip-facts>span{display:flex;align-items:center;gap:7px;padding:8px 10px;border:1px solid var(--ticket-line);border-radius:999px;color:var(--ticket-muted);font-size:10px}
 .h-ticket-trip-facts svg{color:var(--ticket-accent)}
+.h-ticket-itinerary{max-width:48ch;margin-top:18px;border-top:1px solid var(--ticket-line)}
+.h-ticket-itinerary__day{padding:15px 0;border-bottom:1px solid var(--ticket-line)}
+.h-ticket-itinerary__date{margin:0;color:var(--ticket-accent);font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.h-ticket-itinerary__day h3{margin:5px 0 0;font:400 clamp(18px,2.4vw,22px)/1.2 Georgia,serif;letter-spacing:-.02em}
+.h-ticket-itinerary__detail{margin:9px 0 0;color:var(--ticket-muted);font-size:13px;line-height:1.55}
+.h-ticket-itinerary__detail strong{color:var(--ticket-fg);font-weight:600}
 .h-ticket-cta--route{display:flex;width:min(100%,440px);min-height:74px;justify-content:space-between;gap:16px;padding:10px 12px 10px 19px;border:1px solid var(--ticket-fg);border-radius:12px;background:var(--ticket-fg);color:#fff8ea;box-shadow:0 8px 18px #2b1d141c;transition:transform .25s,background .25s,box-shadow .25s}
 .h-ticket-cta--route:hover{transform:translateY(-3px);background:#3a281c;color:#fff8ea;box-shadow:0 13px 25px #2b1d1429}
 .h-ticket-cta__copy{display:flex;flex-direction:column;justify-content:center;gap:5px;text-align:left}
@@ -287,6 +293,10 @@
   .h-camera-slider{height:clamp(230px,30svh,270px);min-height:230px}
   .h-camera-scroll-track+.h-testimonials{padding-top:28px;padding-bottom:48px}
 }
+
+.h-ticket-showcase[data-scroll-fallback] .h-ticket-deck{height:230svh}
+.h-ticket-showcase[data-scroll-fallback] .h-ticket-deck__stage{position:sticky;top:0;height:100svh;min-height:100svh}
+.h-ticket-showcase[data-scroll-fallback] .h-ticket-deck__card{transform:translate(-50%,-50%) rotate(0deg)}
 
 .h-contact-layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(320px,.9fr);align-items:end;gap:clamp(40px,8vw,120px)}
 .h-contact-copy{max-width:660px}

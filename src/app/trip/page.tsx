@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, CarFront, MapPin } from "lucide-react";
 import { citySlides } from "@/data/homura";
 import { TicketFlip } from "@/components/TicketFlip";
+import { TripScrollFallback } from "@/components/TripScrollFallback";
 
 export const metadata = {
   title: "Ближайшая поездка — MaxxEvo Tour",
@@ -17,6 +18,7 @@ export default function GalleryPage() {
   return (
     <main className="h-ticket-showcase">
       <div className="h-ticket-film" aria-hidden="true"><div className="h-ticket-film__progress" /></div>
+      <TripScrollFallback />
       <div className="h-ticket-wrap">
         <header className="h-ticket-hero" id="gallery-top">
           <div className="h-ticket-topline">
@@ -33,7 +35,26 @@ export default function GalleryPage() {
             <div className="h-ticket-plate__head">
               <p className="h-ticket-tag">Наша следующая поездка</p>
               <h2 id="ticket-trip-title">Чехов — Серпухов — Таруса</h2>
-              <p>Три зимних дня в Чехове, Серпухове и Тарусе. Исторические улицы, культура и виды на Оку — в автопутешествии по зимнему маршруту.</p>
+              <div className="h-ticket-itinerary" aria-label="Программа поездки">
+                <article className="h-ticket-itinerary__day">
+                  <p className="h-ticket-itinerary__date">29 января (пятница)</p>
+                  <h3>Литературные сокровища и релакс</h3>
+                  <p className="h-ticket-itinerary__detail"><strong>11:00</strong> — Экскурсия в Музей-усадьбу.</p>
+                  <p className="h-ticket-itinerary__detail"><strong>После обеда</strong> — Поездка в Чехов и посещение дворянской усадьбы.</p>
+                  <p className="h-ticket-itinerary__detail"><strong>Вечером</strong> — Размещение в уютном СПА-отеле в живописном лесу.</p>
+                </article>
+                <article className="h-ticket-itinerary__day">
+                  <p className="h-ticket-itinerary__date">30 января (суббота)</p>
+                  <h3>Культурное погружение в Серпухове</h3>
+                  <p className="h-ticket-itinerary__detail"><strong>12:00</strong> — Выезд из отеля в Серпухов. Нас ждёт насыщенный культурный день!</p>
+                  <p className="h-ticket-itinerary__detail">Посещение Серпуховского историко-художественного музея, известного как «малая Третьяковка», а также других знаковых музеев и выставок.</p>
+                </article>
+                <article className="h-ticket-itinerary__day">
+                  <p className="h-ticket-itinerary__date">31 января (воскресенье)</p>
+                  <h3>Таруса — город вдохновения</h3>
+                  <p className="h-ticket-itinerary__detail">Отправимся в Тарусу — город невероятной красоты и богатой истории, тесно связанной с жизнью выдающихся писателей и художников.</p>
+                </article>
+              </div>
               <ul className="h-ticket-route" aria-label="Города маршрута"><li><span>01</span><strong>Чехов</strong></li><li><span>02</span><strong>Серпухов</strong></li><li><span>03</span><strong>Таруса</strong></li></ul>
               <div className="h-ticket-trip-facts"><span><MapPin size={14} aria-hidden="true"/>29–31 января 2027</span><span><CarFront size={15} aria-hidden="true"/>Автопутешествие</span></div>
               <Link className="h-ticket-cta h-ticket-cta--route" href="https://t.me/maxxevotour" target="_blank" rel="noreferrer"><span className="h-ticket-cta__copy"><strong>Присоединиться и посмотреть маршрут</strong><small>Telegram · @maxxevotour</small></span><span className="h-ticket-cta__icon"><ArrowUpRight size={20} aria-hidden="true"/></span></Link>
@@ -71,7 +92,6 @@ export default function GalleryPage() {
         </div>
 
         <footer className="h-ticket-foot">
-          <p>Восемь городов России — восемь поводов отправиться в дорогу.</p>
           <Link className="h-ticket-cta" href="/#contact">Обсудить поездку <ArrowUpRight size={17} aria-hidden="true"/></Link>
           <Link className="h-ticket-foot__home" href="/">MaxxEvo Tour · На главную</Link>
         </footer>

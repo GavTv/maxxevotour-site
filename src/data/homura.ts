@@ -1,12 +1,12 @@
 export const citySlides = [
-  { title: "Кострома · белые храмы", image: "/images/white-church.jpg", credit: "", license: "", source: "" },
-  { title: "Москва · кремлёвская набережная", image: "/images/moscow-river.jpg", credit: "Anton Zelenov", license: "CC BY 3.0", source: "https://commons.wikimedia.org/wiki/File:View_to_Moscow_river_from_Bolshoy_Moskvoretsky_Bridge.jpg" },
-  { title: "Санкт-Петербург · Петропавловская крепость", image: "/images/spb-fortress.jpg", credit: "Florstein", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Peter_%26_Paul_fortress_in_SPB_03.jpg" },
-  { title: "Казань · Казанский кремль", image: "/images/kazan-kremlin.jpg", credit: "A.Savin", license: "FAL", source: "https://commons.wikimedia.org/wiki/File:Kazan_Kremlin_exterior_view_08-2016_img3.jpg" },
-  { title: "Ярославль · парк Стрелка", image: "/images/yaroslavl-strelka.jpg", credit: "Alexxx Malev", license: "CC BY-SA 3.0", source: "https://commons.wikimedia.org/wiki/File:Park_Strelka,_Yaroslavl_(220018245).jpg" },
-  { title: "Суздаль · вид на кремль", image: "/images/suzdal-panorama.jpg", credit: "Ludvig14", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Suzdal_Panorama_1281.jpg" },
-  { title: "Великий Новгород · детинец", image: "/images/veliky-novgorod-kremlin.jpg", credit: "Alexxx1979", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Veliky_Novgorod._Kremlin_P7211109_2350.jpg" },
-  { title: "Нижний Новгород · Большая Покровская", image: "/images/nizhny-pokrovskaya.jpg", credit: "AlexTref871", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Nizhny_Novgorod_05-07-2024_Bolshaya_Pokrovskaya_Street_10.jpg" },
+  { title: "Суздаль", image: "/images/trips/suzdal-september/photo-08.webp", credit: "", license: "", source: "" },
+  { title: "Нижний Новгород", image: "/images/trips/arzamas-nizhny-gorokhovets/photo-06.webp", credit: "", license: "", source: "" },
+  { title: "Гороховец", image: "/images/trips/arzamas-nizhny-gorokhovets/photo-13.webp", credit: "", license: "", source: "" },
+  { title: "Ярославль", image: "/images/trips/pereslavl-yaroslavl-vyatskoe/photo-14.webp", credit: "", license: "", source: "" },
+  { title: "Плёс", image: "/images/trips/ples-kostroma-rybinsk/ples-river-boat.webp", credit: "", license: "", source: "" },
+  { title: "Кострома", image: "/images/trips/ples-kostroma-rybinsk/kostroma-church.webp", credit: "", license: "", source: "" },
+  { title: "Торжок", image: "/images/trips/kimry-torzhok-tver/photo-13.webp", credit: "", license: "", source: "" },
+  { title: "Тверь", image: "/images/trips/klin-zavidovo-tver/photo-08.webp", credit: "", license: "", source: "" },
 ];
 
 export const testimonials = [
