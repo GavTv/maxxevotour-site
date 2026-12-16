@@ -36,7 +36,7 @@ export function InfinitePropertySlider() {
       {citySlides.map((city) => (
         <div key={`${duplicate ? "copy-" : ""}${city.title}`} className="h-camera-card" role={duplicate ? undefined : "img"} aria-label={duplicate ? undefined : city.title}>
           <picture className="h-camera-picture">
-            <source media="(max-width: 900px)" srcSet={city.image.replace("/images/", "/images/mobile/").replace(/\.jpg$/, ".webp")} type="image/webp" />
+            <source media="(max-width: 900px)" srcSet={city.image.replace(/^\/images\/trips\/([^/]+)\/(.+)$/, "/images/trips/$1/mobile/$2")} type="image/webp" />
             <img src={city.image} alt={duplicate ? "" : city.title} loading="lazy" decoding="async" />
           </picture>
         </div>

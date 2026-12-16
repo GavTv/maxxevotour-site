@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowDownRight, ArrowUpRight, CarFront, Menu, X } from "lucide-react";
+import { ArrowUpRight, CarFront, Menu, X } from "lucide-react";
 import { useState } from "react";
 import { FeaturedTripAlbum, HomeMission } from "@/components/HomuraSections";
 import { Reveal } from "@/components/Reveal";
@@ -20,16 +20,16 @@ function Eyebrow({ children }: { children: React.ReactNode }) { return <p classN
 function SectionTitle({ label, title, copy }: { label: string; title: string; copy?: string }) { return <motion.div className="h-section-head" variants={reveal} initial="hidden" whileInView="visible" viewport={{ once: false, amount: .2 }} transition={{ duration: .8, ease: [.22, 1, .36, 1] }}><div><Eyebrow>{label}</Eyebrow><h2>{title}</h2></div>{copy && <p>{copy}</p>}</motion.div>; }
 
 function HeroMedia() {
-  return <picture className="h-hero__media" aria-hidden="true">
-    <source media="(max-width: 700px)" srcSet="/images/hero-white-cabriolet-mobile.jpg"/>
-    <img className="h-hero__image" src="/images/hero-white-cabriolet-desktop.jpg" alt="" fetchPriority="high"/>
+  return <picture className="h-hero__media">
+    <source media="(max-width: 600px)" srcSet="/images/hero-f50-portrait.webp"/>
+    <img className="h-hero__image" src="/images/hero-f50-desktop.webp" alt="" fetchPriority="high"/>
   </picture>;
 }
 
 export function HomuraHome({ slider }: { slider: React.ReactNode }) {
   const reduce = useReducedMotion();
   return <main className="homura">
-    <Header/><section className="h-hero" id="top"><HeroMedia/><div className="h-hero__shade"/><div className="h-container h-hero__content"><motion.div initial={reduce ? false : "hidden"} whileInView="visible" viewport={{ once: false, amount: .25 }} variants={{ visible: { transition: { staggerChildren: reduce ? 0 : .14, delayChildren: .18 } } }}><motion.p className="h-hero__eyebrow" variants={reveal}>Авторские путешествия по России</motion.p><motion.h1 variants={reveal}>Откройте Россию<br/><em>с новой стороны</em></motion.h1><motion.p className="h-hero__copy" variants={reveal}>Города, старинные улицы и красивые дороги страны — в путешествиях, которые хочется вспоминать.</motion.p><motion.a className="h-button h-button--light" href="/trip/#trip" variants={reveal}>Наша следующая поездка <ArrowUpRight size={17}/></motion.a></motion.div><motion.div className="h-hero__note" initial={{ opacity: 0, x: 20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: false, amount: .25 }} transition={{ delay: 1.05, duration: .7 }}>Новые места.<br/>Яркие впечатления.</motion.div></div><motion.a className="h-scroll" href="#mission" initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: false, amount: .25 }} transition={{ delay: 1.2 }}><span>Листайте, чтобы открыть</span><ArrowDownRight size={16}/></motion.a></section>
+    <Header/><section className="h-hero" id="top"><HeroMedia/><div className="h-hero__shade"/><div className="h-container h-hero__content"><motion.div initial={reduce ? false : "hidden"} whileInView="visible" viewport={{ once: false, amount: .25 }} variants={{ visible: { transition: { staggerChildren: reduce ? 0 : .14, delayChildren: .18 } } }}><motion.p className="h-hero__eyebrow" variants={reveal}>Авторские путешествия по России</motion.p><motion.h1 variants={reveal}>Откройте Россию<br/><em>с новой стороны</em></motion.h1><motion.p className="h-hero__copy" variants={reveal}>Города, старинные улицы и красивые дороги страны — в путешествиях, которые хочется вспоминать.</motion.p><motion.a className="h-button h-button--light" href="/trip/#trip" variants={reveal}>Наша следующая поездка <ArrowUpRight size={17}/></motion.a></motion.div><motion.div className="h-hero__note" initial={{ opacity: 0, x: 20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: false, amount: .25 }} transition={{ delay: 1.05, duration: .7 }}>Новые места.<br/>Яркие впечатления.</motion.div></div></section>
 
     <HomeMission/>
     <section className="h-properties h-section" id="properties"><div className="h-container"><motion.h2 className="h-albums-title" initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: false, amount: .2 }} transition={{ duration: .8, ease: [.22, 1, .36, 1] }}>Альбомы</motion.h2><FeaturedTripAlbum/></div></section>
