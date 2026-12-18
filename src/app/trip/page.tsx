@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowUpRight, CarFront, MapPin } from "lucide-react";
 import { citySlides } from "@/data/homura";
 import { TicketFlip } from "@/components/TicketFlip";
 import { TripScrollFallback } from "@/components/TripScrollFallback";
+import { TripDayPreview } from "@/components/TripDayPreview";
 
 export const metadata = {
   title: "Ближайшая поездка — MaxxEvo Tour",
@@ -35,26 +36,7 @@ export default function GalleryPage() {
             <div className="h-ticket-plate__head">
               <p className="h-ticket-tag">Наша следующая поездка</p>
               <h2 id="ticket-trip-title">Чехов — Серпухов — Таруса</h2>
-              <div className="h-ticket-itinerary" aria-label="Программа поездки">
-                <article className="h-ticket-itinerary__day">
-                  <p className="h-ticket-itinerary__date">29 января (пятница)</p>
-                  <h3>Литературные сокровища и релакс</h3>
-                  <p className="h-ticket-itinerary__detail"><strong>11:00</strong> — Экскурсия в Музей-усадьбу.</p>
-                  <p className="h-ticket-itinerary__detail"><strong>После обеда</strong> — Поездка в Чехов и посещение дворянской усадьбы.</p>
-                  <p className="h-ticket-itinerary__detail"><strong>Вечером</strong> — Размещение в уютном СПА-отеле в живописном лесу.</p>
-                </article>
-                <article className="h-ticket-itinerary__day">
-                  <p className="h-ticket-itinerary__date">30 января (суббота)</p>
-                  <h3>Культурное погружение в Серпухове</h3>
-                  <p className="h-ticket-itinerary__detail"><strong>12:00</strong> — Выезд из отеля в Серпухов. Нас ждёт насыщенный культурный день!</p>
-                  <p className="h-ticket-itinerary__detail">Посещение Серпуховского историко-художественного музея, известного как «малая Третьяковка», а также других знаковых музеев и выставок.</p>
-                </article>
-                <article className="h-ticket-itinerary__day">
-                  <p className="h-ticket-itinerary__date">31 января (воскресенье)</p>
-                  <h3>Таруса — город вдохновения</h3>
-                  <p className="h-ticket-itinerary__detail">Отправимся в Тарусу — город невероятной красоты и богатой истории, тесно связанной с жизнью выдающихся писателей и художников.</p>
-                </article>
-              </div>
+              <p className="h-ticket-trip-intro">Москва — Чехов — Серпухов — Таруса — Москва</p>
               <ul className="h-ticket-route" aria-label="Города маршрута"><li><span>01</span><strong>Чехов</strong></li><li><span>02</span><strong>Серпухов</strong></li><li><span>03</span><strong>Таруса</strong></li></ul>
               <div className="h-ticket-trip-facts"><span><MapPin size={14} aria-hidden="true"/>29–31 января 2027</span><span><CarFront size={15} aria-hidden="true"/>Автопутешествие</span></div>
               <Link className="h-ticket-cta h-ticket-cta--route" href="https://t.me/maxxevotour" target="_blank" rel="noreferrer"><span className="h-ticket-cta__copy"><strong>Присоединиться и посмотреть маршрут</strong><small>Telegram · @maxxevotour</small></span><span className="h-ticket-cta__icon"><ArrowUpRight size={20} aria-hidden="true"/></span></Link>
@@ -72,6 +54,7 @@ export default function GalleryPage() {
               } back={<div className="h-ticket-shadow"><article className="h-ticket-card h-ticket-card--coral h-ticket-card--coral-back"><span className="h-ticket-reverse__eyebrow">Маршрут · 29–31 января 2027</span><strong>Чехов<br/>Серпухов<br/>Таруса</strong><span>Три города · одна поездка</span></article></div>}/></div>
               <figcaption>Таруса · берег Оки</figcaption>
             </figure>
+            <TripDayPreview/>
           </section>
 
           <section className="h-ticket-plate h-ticket-plate--deck" id="deck" aria-labelledby="ticket-deck-title">
